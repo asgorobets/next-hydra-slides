@@ -1,0 +1,19 @@
+type Query {
+  product(slug: String!): Product!
+}
+
+type Product {
+  id: ID!
+  name: String!
+  inventory: Inventory!
+  price: Money
+}
+
+type Inventory {
+  quantity: Int!
+}
+
+type Money {
+  amount: Int!
+  currency: String!
+}

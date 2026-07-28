@@ -1,0 +1,27 @@
+{
+  "name": "next-hydra-presentation",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "slidev --port 3030",
+    "build": "slidev build",
+    "demo:http": "node --experimental-strip-types demos/cart-http-api.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "effect": "4.0.0-beta.90"
+  },
+  "devDependencies": {
+    "@effect/language-service": "^0.86.2",
+    "@effect/platform-node": "4.0.0-beta.90",
+    "@gql.tada/vue-support": "1.0.1",
+    "@sentry/effect": "^10.61.0",
+    "@slidev/cli": "52.16.0",
+    "@slidev/theme-default": "0.25.0",
+    "gql.tada": "1.9.0",
+    "graphql": "16.12.0",
+    "shiki": "4.2.0",
+    "typescript": "6.0.3",
+    "vue": "3.5.38"
+  }
+}

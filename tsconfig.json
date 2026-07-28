@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "types": [],
+    "plugins": [
+      {
+        "name": "gql.tada/ts-plugin",
+        "schema": "./snippets/product-schema.graphql",
+        "tadaOutputLocation": "./snippets/product-graphql-env.d.ts"
+      },
+      {
+        "name": "@effect/language-service"
+      }
+    ]
+  },
+  "include": ["snippets/**/*.ts", "demos/**/*.ts"]
+}
