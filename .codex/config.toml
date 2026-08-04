@@ -1,2 +1,3 @@
 [mcp_servers.slidev]
-url = "http://localhost:3030/__mcp"
+command = "pnpm"
+args = ["exec", "slidev", "mcp", "slides.md"]

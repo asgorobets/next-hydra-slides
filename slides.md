@@ -5,7 +5,7 @@ info: |
   NextHydra and the return of the single programming model.
   A reference architecture for production-grade composable commerce.
 author: "Alexei Gorobet"
-layout: cover
+layout: intro
 colorSchema: dark
 highlighter: shiki
 lineNumbers: true
@@ -18,47 +18,19 @@ fonts:
   mono: JetBrains Mono
 defaults:
   layout: default
+---
 
----
-layout: intro
----
+Composable without the tax
+
 Alexei Gorobet
 Director of Engineering @ JAKALA
 
-
 ---
-layout: image
-
-# the image source
-image: assets/product-page.png
+layout: image-right
+image: assets/frontend-prototype.png
+backgroundSize: contain
 ---
-
----
-layout: image
-
-# the image source
-image: assets/rendering-models.png
----
-
----
-layout: image
-
-# the image source
-image: assets/domain-modeling.png
----
-
----
-layout: image
-
-# the image source
-image: assets/error-best-practices.jpeg
----
-
 # How long do you think this took to build?
-
-<div class="mt-10 text-xl opacity-70">
-  A complete, polished commerce storefront
-</div>
 
 <!--
 Timing: 0:00–2:00
@@ -71,19 +43,23 @@ the rest of the talk.
 -->
 
 ---
-layout: statement
+layout: image-right
+image: assets/frontend-prototype-with-chat.png
+backgroundSize: contain
 ---
+# How long do you think this took to build?
 
-# Minutes.
+<div class="mt-8 text-3xl">
+  Minutes
+</div>
 
 <div v-click class="mt-8 text-3xl">
-  Vibe-coded with Vite.
+  Vibe-coded with <a href="https://v0.dev">v0.dev</a>
 </div>
 
 <div v-click class="mt-10 text-2xl text-amber-300">
   And the UI is not the difficult part.
 </div>
-
 <!--
 Timing: 2:00–4:00
 
@@ -94,43 +70,16 @@ Transition: If UI is becoming cheap, what still makes a product expensive?
 -->
 
 ---
-layout: default
+layout: image
+image: assets/product-iceberg.png
+backgroundSize: contain
+title: The product iceberg
 ---
-
-# The product iceberg
-
-<div class="mt-6 flex justify-center">
-  <div class="rounded-xl border border-cyan-300 bg-cyan-300/15 px-18 py-5 text-3xl font-bold">
-    UI
-  </div>
-</div>
-
-<div class="my-5 flex items-center gap-4 text-sm uppercase tracking-widest opacity-60">
-  <div class="h-px flex-1 bg-cyan-200"></div>
-  <span>production starts here</span>
-  <div class="h-px flex-1 bg-cyan-200"></div>
-</div>
-
-<div class="grid grid-cols-4 gap-3 text-center text-sm">
-  <div class="rounded-lg border border-white/15 p-3">Product requirements</div>
-  <div class="rounded-lg border border-white/15 p-3">Data modeling</div>
-  <div class="rounded-lg border border-white/15 p-3">Authentication</div>
-  <div class="rounded-lg border border-white/15 p-3">Authorization</div>
-  <div class="rounded-lg border border-white/15 p-3">Security</div>
-  <div class="rounded-lg border border-white/15 p-3">Transactions</div>
-  <div class="rounded-lg border border-white/15 p-3">Migrations</div>
-  <div class="rounded-lg border border-white/15 p-3">Workflows</div>
-  <div class="rounded-lg border border-white/15 p-3">Caching & rendering</div>
-  <div class="rounded-lg border border-white/15 p-3">Observability</div>
-  <div class="rounded-lg border border-white/15 p-3">Testing</div>
-  <div class="rounded-lg border border-white/15 p-3">Operations</div>
-</div>
 
 <!--
 Timing: 4:00–8:00
 
-Use the generated iceberg visual here later if desired. This schematic keeps
-the deck runnable without external assets.
+The UI is only the tip of the iceberg
 
 The product is everything below the waterline: the parts that make a plausible
 UI safe to operate and evolve.
@@ -142,8 +91,6 @@ class: text-center
 ---
 
 # Composable without the tax.
-
-## NextHydra and the return of the single programming model
 
 <div class="mt-10 opacity-65">
   Production-grade digital commerce with provider freedom
@@ -175,34 +122,11 @@ The suite's hidden product was coherence.
 -->
 
 ---
-layout: default
+layout: image
+image: assets/the-drupal-way.png
+backgroundSize: contain
+title: The Drupal way
 ---
-
-# The Drupal way
-
-```mermaid {theme: 'neutral', scale: 0.72}
-flowchart LR
-  Drupal["Drupal programming model"]
-  Content["Content & fields"]
-  Theme["Theme & rendering"]
-  Modules["Modules"]
-  Permissions["Users & permissions"]
-  Storage["Storage & migrations"]
-  Events["Hooks & events"]
-  Operations["Cron & queues"]
-
-  Drupal --- Content
-  Drupal --- Theme
-  Drupal --- Modules
-  Drupal --- Permissions
-  Drupal --- Storage
-  Drupal --- Events
-  Drupal --- Operations
-```
-
-<div class="mt-3 text-center text-xl text-cyan-200">
-  One extension model. One vocabulary. One expected way to proceed.
-</div>
 
 <!--
 Timing: 10:00–11:30
@@ -213,30 +137,11 @@ language.
 -->
 
 ---
-layout: default
+layout: image
+image: assets/the-magento-way.png
+backgroundSize: contain
+title: The Magento way
 ---
-
-# Magento reached the same comfort differently
-
-```mermaid {theme: 'neutral', scale: 0.7}
-flowchart TB
-  Capability["Business capability / extension"]
-  Storefront["Storefront"]
-  Admin["Admin UI"]
-  Services["Services & dependency injection"]
-  Domain["Domain events & workflows"]
-  Persistence["Persistence & schema"]
-
-  Capability --> Storefront
-  Capability --> Admin
-  Capability --> Services
-  Capability --> Domain
-  Capability --> Persistence
-```
-
-<div class="mt-3 text-center text-xl text-cyan-200">
-  A capability travels vertically through one integrated platform.
-</div>
 
 <!--
 Timing: 11:30–13:00
@@ -256,8 +161,9 @@ layout: default
   <div class="rounded-xl border border-violet-300/50 p-5">CMS</div>
   <div class="rounded-xl border border-blue-300/50 p-5">Commerce</div>
   <div class="rounded-xl border border-emerald-300/50 p-5">Identity</div>
-  <div class="rounded-xl border border-amber-300/50 p-5">Email</div>
-  <div class="rounded-xl border border-rose-300/50 p-5">Observability</div>
+  <div class="rounded-xl border border-amber-300/50 p-5">Marketing</div>
+  <div class="rounded-xl border border-rose-300/50 p-5">Search</div>
+  <div class="rounded-xl border border-rose-300/50 p-5">Analytics</div>
 </div>
 
 <div v-click class="mt-12 text-center text-3xl">
@@ -276,74 +182,128 @@ for provider choice and independent evolution.
 -->
 
 ---
-layout: default
+layout: quote
+title: "The promise: business agility"
 ---
 
-# The experience layer inherits the integration tax
+# “Composable modularity remains a growing architecture and investment objective for tech buyers, as it serves the increasingly urgent demand for greater business agility.”
 
-```mermaid {theme: 'dark', scale: 0.64}
-flowchart LR
-  UX["Experience layer"]
-  CMS["CMS"]
-  Commerce["Commerce"]
-  Auth["Identity"]
-  Email["Email"]
-  Payment["Payments"]
-  Data["Shared data?"]
-  Flags["Feature flags"]
-  Obs["Observability"]
-
-  UX <--> CMS
-  UX <--> Commerce
-  UX <--> Auth
-  UX <--> Email
-  UX <--> Payment
-  UX <--> Data
-  UX <--> Flags
-  UX <--> Obs
-  Auth -. identity mapping .-> Commerce
-  Commerce -. events .-> Email
-  Payment -. callbacks .-> Commerce
-  CMS -. personalization .-> Flags
-  Obs -. correlation .-> Auth
-```
-
-<div class="mt-2 text-center text-lg text-amber-300">
-  Code organization · ownership · security · shared state · retries · tracing
+<div class="mt-9 text-xl opacity-65">
+  Gartner research by Yefim Natis and coauthors · 2024
 </div>
 
 <!--
-Timing: 14:30–16:00
+Timing: 14:30–15:00
 
-The so-called frontend becomes an experience and integration layer. It must now
-answer the production questions previously answered by the platform.
+This is the promise businesses are buying: option value.
+
+Choose the capability that fits today. Replace or evolve it tomorrow. Let content, commerce, search, and identity move at different speeds without committing the whole digital foundation to one vendor ecosystem.
+
+The promise is not “more vendors.” It is the freedom to keep choosing the best fit as the business changes.
+
+Source: Predicts 2024: Composable Modularity Shapes the New Digital Foundation
+https://www.gartner.com/en/documents/5083331
+
+Transition: But that freedom has an organizational prerequisite.
 -->
 
 ---
 layout: default
+title: "You are the architect"
 ---
 
-# The North Star
+<div class="grid h-full grid-cols-2 items-start gap-7 pt-2">
+  <div class="flex flex-col gap-4">
+    <h2 class="text-2xl font-semibold leading-tight">
+      This is you, tasked to deliver<br>
+      this new digital experience.
+    </h2>
+    <img
+      src="/assets/composable-architect.png"
+      alt="A software architect ready to deliver a new digital experience"
+      class="w-full rounded-2xl border border-white/15 object-cover shadow-2xl"
+    >
+  </div>
 
-```mermaid {theme: 'neutral', scale: 0.68}
-flowchart TB
-  subgraph Product["The product"]
-    Experiences["Experiences"]
-    Capabilities["Packaged business capabilities"]
-    Model["Domain model"]
-    Experiences --> Capabilities --> Model
-  end
-
-  CMS["CMS provider"] --> Capabilities
-  Commerce["Commerce provider"] --> Capabilities
-  Auth["Identity provider"] --> Capabilities
-  Email["Email provider"] --> Capabilities
-  Obs["Observability"] --> Capabilities
-```
-
-<div class="mt-3 text-center text-3xl text-cyan-200">
-  Composable at the edges. Coherent at the center.
+  <div v-click class="flex flex-col gap-4">
+    <h2 class="text-2xl font-semibold leading-tight text-amber-200">
+      These are the pieces to put together—<br>
+      but there is no instruction manual.
+    </h2>
+    <img
+      src="/assets/composable-architect-no-instructions.png"
+      alt="The same architect standing over a pile of building bricks without instructions"
+      class="w-full rounded-2xl border border-white/15 object-cover shadow-2xl"
+    >
+  </div>
 </div>
+
+<!--
+Hold on the first image: the business has a new digital experience to deliver,
+and someone has to turn that ambition into a production system.
+
+[click] The providers supply excellent individual pieces. They do not supply
+the cross-provider architecture, operating model, or instruction manual.
+
+This is where the composable tax begins: making independent capabilities behave
+like one coherent product.
+
+Transition: Gartner has a name for what happens when the organization is not
+ready to own that responsibility.
+-->
+
+---
+layout: quote
+title: "The warning: composable regret"
+---
+
+# “Organizations that try to adopt composable commerce without first building the required digital maturity may experience failure and ‘composable regret.’”
+
+<div class="mt-9 text-xl opacity-65">
+  Gartner research by Mike Lowndes · 2024
+</div>
+
+<!--
+Timing: 15:00–15:30
+
+Composable regret is not proof that modularity was the wrong goal. It appears when an organization buys the architecture before building the capability to operate it.
+
+Provider lock-in may be reduced, but integration, contracts, reliability, security, observability, and coordinated change now belong to your teams.
+
+Source: Quick Answer: Is Your Organization Ready for Composable Commerce?
+https://www.gartner.com/en/documents/5946207
+
+Transition: This is what insufficient coherence looks like in practice.
+-->
+
+---
+layout: image
+image: assets/spagetti-composable.png
+backgroundSize: contain
+title: The experience layer inherits the integration tax
+---
+
+<!--
+Timing: 15:30–16:00
+
+The so-called frontend becomes an experience and integration layer. It must now
+answer the production questions previously answered by the platform.
+-->
+---
+
+# How do we win?
+
+<!--
+
+Give some background about how you're thinking of the ideal model, what you have to build. Introduce the north star
+-->
+
+---
+layout: image
+image: assets/organized-composable.png
+backgroundSize: contain
+title: The North Star
+---
 
 <!--
 Timing: 16:00–17:30
@@ -544,10 +504,22 @@ layout: default
 <!--
 Timing: 22:00–24:00
 
-Use the generated PDP/PPR visual here later if desired.
+The next slide makes these lifetimes concrete on one product page.
 
 Break the misconception that a React application must be a client-rendered
 popcorn UI. Show the outcome first; explain the primitives next.
+-->
+
+---
+layout: image
+image: assets/product-page.png
+backgroundSize: contain
+title: Component lifetimes on a product page
+---
+
+<!--
+Walk the audience from the prerendered shell through the dynamic holes, then
+finish on the mutation and targeted refresh path.
 -->
 
 ---
@@ -580,26 +552,23 @@ cacheLife, cacheTag, or Server Actions.
 -->
 
 ---
-layout: default
+layout: image
+image: assets/rendering-models.png
+backgroundSize: contain
+title: Where does composition happen?
 ---
 
-# Structured content becomes product UI
+<!--
+Use the Drupal side as familiar ground, then show that composition moves into
+the application without giving up caching, streaming, or mutations.
+-->
 
-```mermaid {theme: 'neutral', scale: 0.72}
-flowchart LR
-  Page["LandingPage"] --> Renderer["ComponentRenderer"]
-  Renderer --> CMSAdapter["CMS block adapter"]
-  CMSAdapter --> Hero["Design-system Hero"]
-  Renderer --> CollectionAdapter["CMS collection adapter"]
-  CollectionAdapter --> Products["Commerce ProductCollection"]
-  CMS["Contentstack data"] --> CMSAdapter
-  CMS --> CollectionAdapter
-  Commerce["Commerce data"] --> Products
-```
-
-<div class="mt-4 text-center text-xl text-cyan-200">
-  Provider-shaped content stops at the adapter boundary.
-</div>
+---
+layout: image
+image: assets/rendering-layers.png
+backgroundSize: contain
+title: Structured content becomes product UI
+---
 
 <!--
 Timing: 25:30–27:30
@@ -617,13 +586,15 @@ layout: default
 
 # Make the content boundary executable
 
-```mermaid {theme: 'neutral', scale: 0.75}
-flowchart LR
-  Schema["CMS GraphQL schema"] --> Fragment["Typed component fragment"]
-  Fragment --> Adapter["Mapping adapter"]
-  Adapter --> Props["Design-system props"]
-  Props --> Pixels["Rendered component"]
-```
+<div class="mt-9 grid grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr] items-center gap-3 text-center text-sm">
+  <div class="rounded-xl border border-white/20 p-5">CMS GraphQL<br>schema</div>
+  <div class="text-2xl text-cyan-200">→</div>
+  <div class="rounded-xl border border-white/20 p-5">Typed component<br>fragment</div>
+  <div class="text-2xl text-cyan-200">→</div>
+  <div class="rounded-xl border border-white/20 p-5">Mapping<br>adapter</div>
+  <div class="text-2xl text-cyan-200">→</div>
+  <div class="rounded-xl border border-cyan-300/50 bg-cyan-300/10 p-5">Design-system<br>props</div>
+</div>
 
 <div class="mt-8 grid grid-cols-2 gap-6">
   <div class="rounded-xl border border-white/20 p-5">
@@ -722,34 +693,11 @@ Timing: 35:00–35:30
 -->
 
 ---
-layout: default
-zoom: 0.82
+layout: image
+image: assets/durable-workflow.png
+backgroundSize: contain
+title: Registration is a shared business process
 ---
-
-# Registration is a shared business process
-
-```mermaid {theme: 'neutral', scale: 0.72}
-sequenceDiagram
-  actor Customer
-  participant Web
-  participant Workflow
-  actor Reviewer
-  participant Commerce
-  participant Identity
-  participant Email
-
-  Customer->>Web: Submit company registration
-  Web->>Workflow: Start registration process
-  Workflow->>Email: Notify reviewer
-  Workflow-->>Workflow: Wait for approval
-  Reviewer->>Workflow: Approve registration
-  Workflow->>Commerce: Provision company account
-  Workflow->>Identity: Create owner invitation
-  Workflow->>Email: Send approval and invitation
-  Workflow-->>Workflow: Wait for invitation event
-  Identity->>Workflow: Resume via webhook
-  Workflow->>Commerce: Link accepted identity
-```
 
 <!--
 Timing: 35:30–38:00
@@ -819,31 +767,25 @@ defects. Do not teach Effect error-channel syntax in detail.
 -->
 
 ---
-layout: default
+layout: full
+title: Error states help users recover
 ---
 
-# The process asks for capabilities
-
-```mermaid {theme: 'neutral', scale: 0.68}
-flowchart LR
-  Process["Registration programs"]
-
-  Process --> Registrations["Registrations"]
-  Process --> Accounts["CommerceAccounts"]
-  Process --> Invitations["Invitations"]
-  Process --> Identities["IdentityUsers"]
-  Process --> Emails["RegistrationEmails"]
-
-  Registrations --> Store["Versioned storage"]
-  Accounts --> CT["Commercetools"]
-  Invitations --> WorkOS["WorkOS"]
-  Identities --> WorkOS
-  Emails --> Resend["Resend"]
-```
-
-<div class="mt-4 text-center text-xl text-cyan-200">
-  The program declares what it needs. The application selects who provides it.
+<div class="h-full w-full bg-[#dfe5eb] flex items-center justify-center">
+  <img src="/assets/error-best-practices.jpeg" class="h-full w-full object-contain" alt="An error message annotated with what happened, why it happened, reassurance, recovery, and a way out">
 </div>
+
+<!--
+Use this as the customer-facing consequence of typed failure states: the
+application can say what happened, preserve what succeeded, and offer recovery.
+-->
+
+---
+layout: image
+image: assets/domain-modeling.png
+backgroundSize: contain
+title: The process asks for capabilities
+---
 
 <!--
 Timing: 40:30–42:30
@@ -929,8 +871,8 @@ identity.linked
 <!--
 Timing: 44:00–45:00
 
-Use the generated workflow visual or a real workflow event log if available.
-Keep Sentry and telemetry as supporting evidence, not a catalog of tools.
+The workflow visual has already established the event stream. Keep Sentry and
+telemetry as supporting evidence, not a catalog of tools.
 -->
 
 ---
@@ -980,27 +922,11 @@ packages/registration/programs/registration-onboarding.test.ts
 -->
 
 ---
-layout: default
+layout: image
+image: assets/organized-composable.png
+backgroundSize: contain
+title: One feature crosses the whole product
 ---
-
-# One feature crosses the whole product
-
-```mermaid {theme: 'neutral', scale: 0.68}
-flowchart LR
-  Web["apps/web"] --> API["apps/api"]
-  API --> Registration["packages/registration"]
-  Registration --> Commerce["commerce adapter"]
-  Registration --> Auth["identity adapter"]
-  Registration --> Email["email adapter"]
-  Registration --> Tests["domain + integration tests"]
-  Turbo["Turborepo task graph"] -. validates .-> Web
-  Turbo -. validates .-> API
-  Turbo -. validates .-> Registration
-```
-
-<div class="mt-5 text-center text-2xl text-cyan-200">
-  The customer journey—not the provider—is the unit of delivery.
-</div>
 
 <!--
 Timing: 49:00–50:00
