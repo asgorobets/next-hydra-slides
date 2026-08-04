@@ -13,6 +13,15 @@ pnpm run dev
 
 Open http://127.0.0.1:3030.
 
+## Slidev MCP
+
+The running dev server exposes Slidev's MCP tools at
+`http://localhost:3030/__mcp`. Project-scoped configuration for Codex and Cursor
+is included in `.codex/config.toml` and `.cursor/mcp.json`.
+
+Start the dev server, then restart Codex or Cursor so the client discovers the
+server. Cursor may also ask you to approve the project MCP server.
+
 ## Verify
 
 ```bash

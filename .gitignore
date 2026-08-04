@@ -5,3 +5,5 @@ dist-*
 slides-export.*
 *.local
 .repos
+.shots
+.playwright-mcp
