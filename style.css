@@ -1,28 +1,28 @@
 :root {
-  --slidev-theme-primary: #2180ff;
-  --jakala-navy: #08006a;
-  --jakala-indigo: #0f00b9;
-  --jakala-blue: #1b37ff;
-  --jakala-sky: #2180ff;
-  --jakala-red: #ff1a31;
-  --jakala-red-soft: #ff4d5a;
+  --slidev-theme-primary: #2440f0;
+  --jakala-navy: #020043;
+  --jakala-indigo: #030ab2;
+  --jakala-blue: #2440f0;
+  --jakala-sky: #3b82ff;
+  --jakala-red: #dc3224;
+  --jakala-red-soft: #ff3e3f;
   --jakala-paper: #ffffff;
-  --jakala-mist: #f3f4f8;
-  --deck-bg: #08006a;
-  --deck-ink: #f8fafc;
-  --deck-muted: #d9dcff;
-  --deck-soft: #0f00b9;
-  --deck-line: #1b37ff;
-  --deck-accent: #33cccc;
-  --deck-accent-2: #2180ff;
-  --deck-text-accent: #66d9e8;
-  --deck-code: #050044;
+  --jakala-mist: #f3f5ff;
+  --deck-bg: #ffffff;
+  --deck-ink: #020043;
+  --deck-muted: #555577;
+  --deck-soft: #edf0ff;
+  --deck-line: #cbd4ff;
+  --deck-accent: #2440f0;
+  --deck-accent-2: #3b82ff;
+  --deck-text-accent: #2440f0;
+  --deck-code: #020043;
 }
 
 .slidev-layout {
   position: relative;
   color: var(--deck-ink);
-  background: var(--jakala-navy);
+  background: var(--deck-bg);
   padding: 70px 64px 68px;
   font-family: "Raleway", "Avenir Next", Arial, sans-serif;
   font-size: 25px;
@@ -32,13 +32,13 @@
 .slidev-layout::before {
   content: "";
   position: absolute;
-  right: -86px;
-  bottom: 72px;
-  width: 214px;
-  height: 246px;
-  border: 2px solid rgba(255, 26, 49, 0.52);
-  background: transparent;
-  clip-path: polygon(25% 6.7%, 75% 6.7%, 100% 50%, 75% 93.3%, 25% 93.3%, 0 50%);
+  right: -170px;
+  bottom: -210px;
+  width: 520px;
+  height: 520px;
+  border: 0;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(59, 130, 255, 0.14) 0%, rgba(36, 64, 240, 0.055) 43%, transparent 72%);
   pointer-events: none;
 }
 
@@ -69,6 +69,7 @@
 .slidev-layout h2,
 .slidev-layout h3 {
   color: var(--deck-ink);
+  font-family: "Merriweather", Georgia, serif;
   font-weight: 700;
   letter-spacing: -0.015em;
 }
@@ -81,28 +82,28 @@
 .slidev-layout.cover,
 .slidev-layout.intro,
 .slidev-layout.end {
-  background: var(--jakala-navy) !important;
+  background: linear-gradient(135deg, #020043 0%, #03036f 58%, #030ab2 130%) !important;
 }
 
 .slidev-layout.section {
-  background: var(--jakala-indigo) !important;
+  background: linear-gradient(135deg, #020043 0%, #030ab2 70%, #2440f0 145%) !important;
 }
 
 .slidev-layout.statement {
   background:
     radial-gradient(
       ellipse at 96% 4%,
-      rgba(255, 26, 49, 0.82) 0%,
-      rgba(255, 26, 49, 0.34) 20%,
-      rgba(255, 26, 49, 0.08) 38%,
+      rgba(59, 130, 255, 0.72) 0%,
+      rgba(36, 64, 240, 0.31) 20%,
+      rgba(204, 153, 255, 0.09) 39%,
       transparent 57%
     ),
     radial-gradient(
       ellipse at 88% 110%,
-      rgba(33, 128, 255, 0.24) 0%,
+      rgba(204, 153, 255, 0.16) 0%,
       transparent 46%
     ),
-    linear-gradient(135deg, var(--jakala-navy) 0%, #100078 58%, var(--jakala-navy) 100%) !important;
+    linear-gradient(135deg, #020043 0%, #08006a 58%, #020043 100%) !important;
 }
 
 .slidev-layout.statement::before {
@@ -171,8 +172,8 @@
 .slidev-layout pre {
   margin-top: 1.1rem;
   margin-bottom: 1rem;
-  border: 1px solid rgba(27, 55, 255, 0.78);
-  border-radius: 2px;
+  border: 1px solid rgba(36, 64, 240, 0.44);
+  border-radius: 12px;
   background: var(--deck-code) !important;
   box-shadow: none;
 }
@@ -402,15 +403,11 @@
   display: block;
   width: 100%;
   height: 100%;
-  filter: grayscale(1) brightness(0) invert(1);
   object-fit: contain;
 }
 
 .deck-brand--dark {
-  right: auto;
-  left: 40px;
-  width: 31px;
-  height: 47px;
+  right: 34px;
 }
 
 .deck-footer {
@@ -427,19 +424,28 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(2, 0, 67, 0.58);
   font-family: "Raleway", "Avenir Next", Arial, sans-serif;
   font-size: 9px;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  text-shadow: 0 1px 3px rgba(5, 0, 68, 0.9);
+  text-shadow: none;
   pointer-events: none;
 }
 
 .deck-footer span:nth-child(2) {
-  color: rgba(255, 255, 255, 0.68);
+  color: rgba(2, 0, 67, 0.5);
   text-align: center;
+}
+
+.deck-footer--dark {
+  color: rgba(255, 255, 255, 0.76);
+  text-shadow: 0 1px 3px rgba(2, 0, 67, 0.9);
+}
+
+.deck-footer--dark span:nth-child(2) {
+  color: rgba(255, 255, 255, 0.68);
 }
 
 .deck-footer span {
@@ -1811,4 +1817,341 @@
 
 .slidev-layout [class*="bg-black"] {
   background-color: var(--deck-code) !important;
+}
+
+/* JAKALA North America 2026 unified-brand pass.
+   Image-led layouts retain their existing canvas and composition. */
+
+.slidev-layout:is(.intro, .cover, .section, .statement, .end, .dark-canvas) {
+  --deck-bg: #020043;
+  --deck-ink: #ffffff;
+  --deck-muted: #d9ddff;
+  --deck-line: rgba(255, 255, 255, 0.22);
+  --deck-accent: #8eabff;
+  --deck-accent-2: #a9bdff;
+  --deck-text-accent: #c7d3ff;
+  color: var(--deck-ink);
+}
+
+.slidev-layout.dark-canvas {
+  background: #020043;
+}
+
+.slidev-layout:is(.intro, .cover, .section, .statement, .end, .dark-canvas) h1,
+.slidev-layout:is(.intro, .cover, .section, .statement, .end, .dark-canvas) h2,
+.slidev-layout:is(.intro, .cover, .section, .statement, .end, .dark-canvas) h3,
+.slidev-layout:is(.intro, .cover, .section, .statement, .end, .dark-canvas) li,
+.slidev-layout:is(.intro, .cover, .section, .statement, .end, .dark-canvas) p {
+  color: var(--deck-ink);
+}
+
+.slidev-layout:not(.intro):not(.cover):not(.section):not(.statement):not(.end):not(.dark-canvas):not(.image-overlay-dark):not(.image):not(.image-left):not(.image-right):not(.full) {
+  background: #ffffff;
+  color: #020043;
+}
+
+.slidev-layout:not(.intro):not(.cover):not(.section):not(.statement):not(.end):not(.dark-canvas):not(.image-overlay-dark):not(.image):not(.image-left):not(.image-right):not(.full) [class*="text-white/"] {
+  color: rgba(2, 0, 67, 0.68) !important;
+}
+
+.slidev-layout:not(.intro):not(.cover):not(.section):not(.statement):not(.end):not(.dark-canvas):not(.image-overlay-dark):not(.image):not(.image-left):not(.image-right):not(.full) .text-white {
+  color: #020043 !important;
+}
+
+.slidev-layout:not(.intro):not(.cover):not(.section):not(.statement):not(.end):not(.dark-canvas):not(.image-overlay-dark):not(.image):not(.image-left):not(.image-right):not(.full) [class*="border-white/"] {
+  border-color: rgba(2, 0, 67, 0.17) !important;
+}
+
+.slidev-layout:not(.intro):not(.cover):not(.section):not(.statement):not(.end):not(.dark-canvas):not(.image-overlay-dark):not(.image):not(.image-left):not(.image-right):not(.full) [class*="bg-white/"] {
+  background-color: rgba(36, 64, 240, 0.055) !important;
+}
+
+/* The legacy deck used yellow/cyan as universal highlights. In the unified
+   system those roles belong to blue; red remains a deliberate alert detail. */
+.slidev-layout [class*="text-yellow-"],
+.slidev-layout [class*="text-amber-"],
+.slidev-layout [class*="text-cyan-"],
+.slidev-layout [class*="text-emerald-"] {
+  color: var(--deck-accent) !important;
+}
+
+.slidev-layout [class*="bg-yellow-"],
+.slidev-layout [class*="bg-amber-"],
+.slidev-layout [class*="bg-cyan-"],
+.slidev-layout [class*="bg-emerald-"] {
+  background-color: rgba(36, 64, 240, 0.1) !important;
+}
+
+.slidev-layout [class*="border-yellow-"],
+.slidev-layout [class*="border-amber-"],
+.slidev-layout [class*="border-cyan-"],
+.slidev-layout [class*="border-emerald-"] {
+  border-color: rgba(36, 64, 240, 0.55) !important;
+}
+
+.slidev-layout [class*="text-rose-"] {
+  color: var(--jakala-red) !important;
+}
+
+.slidev-layout [class*="bg-rose-"] {
+  background-color: rgba(220, 50, 36, 0.1) !important;
+}
+
+.slidev-layout [class*="border-rose-"] {
+  border-color: rgba(220, 50, 36, 0.65) !important;
+}
+
+/* Light content surfaces: rounded, quiet, and blue-led. */
+.slidev-layout:not(.dark-canvas):not(.intro):not(.cover):not(.section):not(.statement):not(.end) :is(
+  .tool-shape-grid > div,
+  .provider-grid > div,
+  .railway-step,
+  .choice-card,
+  .module-center,
+  .module-surfaces span,
+  .change-intent,
+  .change-obligations span,
+  .primitive-column,
+  .primitive-answer,
+  .sequence-card,
+  .path-file,
+  .demo-agenda > div,
+  .ownership-node,
+  .boundary-lanes span,
+  .time-segment,
+  .change-center,
+  .change-spokes span,
+  .shared-packages span,
+  .platform-layer,
+  .hydra-column
+) {
+  border-color: rgba(36, 64, 240, 0.2);
+  border-radius: 14px;
+  background: #f5f7ff;
+  box-shadow: 0 12px 30px rgba(2, 0, 67, 0.055);
+}
+
+.slidev-layout:not(.dark-canvas):not(.intro):not(.cover):not(.section):not(.statement):not(.end) :is(
+  .suite-core span,
+  .provider-cloud span,
+  .primitive-column span,
+  .sequence-row span,
+  .sequence-branch span,
+  .hydra-column span
+) {
+  color: #020043;
+  background: rgba(36, 64, 240, 0.075);
+}
+
+.slidev-layout:not(.dark-canvas):not(.intro):not(.cover):not(.section):not(.statement):not(.end) :is(
+  .responsibility-stack span,
+  .gain-loss span,
+  .trade-list span,
+  .ownership-gain span,
+  .effect-rails span,
+  .workflow-ownership span,
+  .platform-support span,
+  .demo-trace,
+  .agent-loop
+) {
+  color: #555577;
+  background: rgba(36, 64, 240, 0.055);
+}
+
+.slidev-layout:not(.dark-canvas):not(.intro):not(.cover):not(.section):not(.statement):not(.end) :is(
+  .responsibility-stack b,
+  .gain-loss b,
+  .ownership-gain b,
+  .workflow-ownership b,
+  .platform-support b,
+  .demo-trace strong,
+  .agent-loop strong
+) {
+  color: #020043;
+}
+
+.slidev-layout.quote {
+  background:
+    radial-gradient(circle at 92% 12%, rgba(59, 130, 255, 0.1), transparent 31%),
+    #ffffff;
+}
+
+.slidev-layout.quote::after {
+  content: "“";
+  position: absolute;
+  right: 72px;
+  top: 74px;
+  color: rgba(36, 64, 240, 0.12);
+  font-family: "Merriweather", Georgia, serif;
+  font-size: 190px;
+  font-weight: 700;
+  line-height: 0.8;
+  pointer-events: none;
+}
+
+/* Keep the asymmetric Part I / Part II comparison comfortably above its
+   closing statement after switching subheads to Merriweather. */
+.slidev-layout.contract-slide {
+  padding-top: 52px;
+  padding-bottom: 64px;
+}
+
+.contract-slide h1 {
+  margin-bottom: 0.35rem;
+  font-size: 2.25rem;
+}
+
+.contract-slide h2 {
+  margin: 0.2rem 0 0.45rem;
+  font-size: 1.45rem;
+  line-height: 1.12;
+}
+
+.contract-slide.col-left {
+  padding-right: 20px;
+}
+
+.contract-slide.col-right {
+  padding-left: 20px;
+}
+
+.contract-slide ul {
+  margin-top: 0.35rem;
+  font-size: 21px;
+  line-height: 1.25;
+}
+
+.contract-slide li {
+  margin-top: 0.24rem;
+}
+
+/* Code-story slide: large enough to read from the back of the room while
+   leaving Twoslash room to expose the inferred result. */
+.slidev-layout.typed-outcome-slide {
+  padding-top: 52px;
+  padding-bottom: 58px;
+}
+
+.typed-outcome-slide h1 {
+  margin-bottom: 0;
+  font-size: 2.45rem;
+}
+
+.typed-outcome-slide pre {
+  margin-top: 0.7rem;
+  margin-bottom: 0;
+  padding: 15px 18px !important;
+  font-size: 13.8px !important;
+  line-height: 16.5px !important;
+  box-shadow: 0 18px 42px rgba(2, 0, 67, 0.14);
+}
+
+.typed-outcome-slide pre code,
+.typed-outcome-slide .line {
+  line-height: 16.5px !important;
+}
+
+.typed-outcome-caption {
+  position: absolute;
+  right: 64px;
+  bottom: 48px;
+  left: 64px;
+  color: #555577;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-align: center;
+}
+
+.typed-outcome-caption span {
+  margin: 0 0.55rem;
+  color: var(--jakala-red);
+}
+
+/* Production workflow slice: keep all durable boundaries visible without
+   shrinking the code into presenter-only text. */
+.slidev-layout.workflow-code-slide {
+  padding-top: 46px;
+  padding-bottom: 52px;
+}
+
+.workflow-code-slide h1 {
+  margin-bottom: 0;
+  font-size: 2.35rem;
+}
+
+.workflow-beats {
+  display: flex;
+  align-items: center;
+  gap: 0.52rem;
+  margin-top: 0.35rem;
+  color: #555577;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.workflow-beats span {
+  padding: 0.22rem 0.55rem;
+  border: 1px solid rgba(36, 64, 240, 0.24);
+  border-radius: 999px;
+  background: rgba(36, 64, 240, 0.07);
+}
+
+.workflow-beats i {
+  color: var(--jakala-red);
+  font-size: 17px;
+  font-style: normal;
+}
+
+.workflow-code-slide pre {
+  margin-top: 0.55rem;
+  margin-bottom: 0;
+  padding: 12px 16px !important;
+  font-size: 11.2px !important;
+  line-height: 13.5px !important;
+  box-shadow: 0 18px 42px rgba(2, 0, 67, 0.14);
+}
+
+.workflow-code-slide pre code,
+.workflow-code-slide .line {
+  line-height: 13.5px !important;
+}
+
+/* Image-backed slides keep their own contrast system instead of inheriting
+   the light content theme. The artwork remains full bleed and untouched. */
+.slidev-layout.image-overlay-dark {
+  --deck-ink: #ffffff;
+  --deck-muted: rgba(255, 255, 255, 0.82);
+  --deck-accent: #8ea4ff;
+  color: #ffffff;
+  background: #020043;
+}
+
+.slidev-layout.image-overlay-dark > div:first-child {
+  background:
+    linear-gradient(90deg, rgba(2, 0, 67, 0.9) 0%, rgba(2, 0, 67, 0.6) 30%, rgba(2, 0, 67, 0.08) 63%, transparent 76%),
+    linear-gradient(0deg, rgba(2, 0, 67, 0.92) 0%, rgba(2, 0, 67, 0.42) 31%, transparent 56%) !important;
+}
+
+.slidev-layout.image-overlay-dark [class*="text-white"] {
+  color: #ffffff !important;
+}
+
+.slidev-layout.image-overlay-dark [class*="text-cyan-"] {
+  color: var(--jakala-red) !important;
+}
+
+.slidev-layout.image-overlay-dark [class*="drop-shadow"] {
+  text-shadow: 0 3px 20px rgba(2, 0, 40, 0.94);
+}
+
+.slidev-layout.image-overlay-dark .grid > div {
+  color: #ffffff !important;
+  border-color: rgba(142, 164, 255, 0.95) !important;
+  background: rgba(2, 0, 67, 0.94) !important;
+  box-shadow:
+    0 16px 34px rgba(2, 0, 30, 0.55),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
 }

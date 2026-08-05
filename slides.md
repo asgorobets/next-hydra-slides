@@ -15,23 +15,24 @@ timer: countdown
 transition: fade
 fonts:
   sans: Raleway
+  serif: Merriweather
   mono: JetBrains Mono
 defaults:
   layout: default
 ---
 
-<div class="absolute inset-0 overflow-hidden bg-[#08006a]">
-  <div aria-hidden="true" class="absolute -right-[118px] top-[76px] h-[470px] w-[410px] bg-[#ff1a31]" style="clip-path: polygon(25% 6.7%, 75% 6.7%, 100% 50%, 75% 93.3%, 25% 93.3%, 0 50%)">
-    <div class="absolute inset-[7px] bg-[#08006a]" style="clip-path: inherit"></div>
+<div class="absolute inset-0 overflow-hidden bg-[#020043]">
+  <div aria-hidden="true" class="absolute -right-[118px] top-[76px] h-[470px] w-[410px] bg-[#2440f0]" style="clip-path: polygon(25% 6.7%, 75% 6.7%, 100% 50%, 75% 93.3%, 25% 93.3%, 0 50%)">
+    <div class="absolute inset-[7px] bg-[#020043]" style="clip-path: inherit"></div>
   </div>
   <div aria-hidden="true" class="absolute right-[28px] top-[328px] h-[350px] w-[304px] bg-white" style="clip-path: polygon(25% 6.7%, 75% 6.7%, 100% 50%, 75% 93.3%, 25% 93.3%, 0 50%)">
-    <div class="absolute inset-[6px] bg-[#08006a]" style="clip-path: inherit"></div>
+    <div class="absolute inset-[6px] bg-[#020043]" style="clip-path: inherit"></div>
   </div>
-  <div aria-hidden="true" class="absolute right-[168px] top-[106px] h-[116px] w-[102px] bg-[#2180ff]" style="clip-path: polygon(25% 6.7%, 75% 6.7%, 100% 50%, 75% 93.3%, 25% 93.3%, 0 50%)"></div>
+  <div aria-hidden="true" class="absolute right-[168px] top-[106px] h-[116px] w-[102px] bg-[#dc3224]" style="clip-path: polygon(25% 6.7%, 75% 6.7%, 100% 50%, 75% 93.3%, 25% 93.3%, 0 50%)"></div>
 </div>
 
 <div class="absolute left-16 top-[154px] z-10 max-w-[820px]">
-  <div class="text-sm font-extrabold tracking-[0.32em] text-[#ff4d5a]">
+  <div class="text-sm font-extrabold tracking-[0.32em] text-[#8ea4ff]">
     NEXT HYDRA
   </div>
 
@@ -39,7 +40,7 @@ defaults:
     Composable<br>without the tax.
   </h1>
 
-  <div class="mt-9 h-[5px] w-24 bg-[#ff1a31]"></div>
+  <div class="mt-9 h-[5px] w-24 bg-[#dc3224]"></div>
 
   <div class="mt-9 text-2xl font-semibold text-white">
     Alexei Gorobet
@@ -50,11 +51,32 @@ defaults:
 </div>
 
 ---
-layout: image-right
-image: assets/frontend-prototype.png
-backgroundSize: contain
+layout: intro
 ---
-# How long do you think this took to build?
+
+# Alexei Gorobet
+
+## About me
+
+<div class="mb-5">
+<ul>
+ <li v-click>15 years building digital experiences</li>
+ <li v-click>Solution architecture is my passion</li>
+ <li v-click>Engineering is my craft</li>
+</ul>
+</div>
+
+### Socials
+X: <a href="https://x.com/asgorobets">@asgorobets</a>
+Github: <a href="https://github.com/asgorobets/">asgorobets</a>
+
+---
+layout: statement
+---
+
+# Let's start with a demo
+
+<a class="text-xl" href="http://titanmach.vercel.app/" target="_blank">Demo</a>
 
 <!--
 Timing: 0:00–2:00
@@ -67,23 +89,21 @@ the rest of the talk.
 -->
 
 ---
-layout: image-right
-image: assets/frontend-prototype-with-chat.png
-backgroundSize: contain
+layout: statement
 ---
-# How long do you think this took to build?
 
 <div class="mt-8 text-3xl">
-  Minutes
+  Built in minutes
 </div>
 
 <div v-click class="mt-8 text-3xl">
-  Vibe-coded with <a href="https://v0.dev">v0.dev</a>
+  Vibe-coded with <a href="https://go.asgorobets.com/titan" target="_blank">v0.dev</a>
 </div>
 
 <div v-click class="mt-10 text-2xl text-amber-300">
   And the UI is not the difficult part.
 </div>
+
 <!--
 Timing: 2:00–4:00
 
@@ -307,6 +327,7 @@ layout: image
 image: assets/place-your-bets.png
 backgroundSize: cover
 title: Where do I start?
+class: image-overlay-dark
 ---
 
 <div class="absolute inset-0 bg-gradient-to-b from-[#07152e]/25 via-transparent to-[#07152e]/20"></div>
@@ -518,7 +539,7 @@ cacheLife, cacheTag, or Server Actions.
 ---
 layout: default
 title: One experience became many
-class: no-footer
+class: no-footer dark-canvas
 ---
 
 <div class="absolute inset-0 overflow-hidden bg-[#08006a]">
@@ -553,7 +574,7 @@ Transition: What should we actually share?
 ---
 layout: default
 title: Share the experience, not the website
-class: no-footer
+class: no-footer dark-canvas
 ---
 
 <div class="absolute inset-0 overflow-hidden bg-black">
@@ -587,7 +608,7 @@ Transition: But a screen needs more than shared UI.
 ---
 layout: default
 title: One screen, four systems
-class: no-footer
+class: no-footer dark-canvas
 ---
 
 <div class="absolute inset-0 overflow-hidden bg-black">
@@ -665,7 +686,7 @@ Transition: We do not need a universal provider API. We need one place where pro
 ---
 layout: default
 title: Translate once. Render everywhere.
-class: no-footer
+class: no-footer dark-canvas
 ---
 
 <div class="absolute inset-0 overflow-hidden bg-[#08006a]">
@@ -822,6 +843,7 @@ Transition: This is where Conway's Law matters.
 ---
 layout: default
 title: Parse, don’t validate.
+class: dark-canvas
 ---
 
 <div class="absolute inset-0 overflow-hidden bg-[#08006a]">
@@ -1034,6 +1056,7 @@ This is the domain-center North Star applied to transactional behavior.
 
 ---
 layout: two-cols-header
+class: contract-slide
 ---
 
 # Type the behavior, not only the data
@@ -1082,6 +1105,61 @@ title: Error states help users recover
 <!--
 Use this as the customer-facing consequence of typed failure states: the
 application can say what happened, preserve what succeeded, and offer recovery.
+-->
+
+---
+layout: default
+title: Helpful errors start as typed outcomes
+class: typed-outcome-slide
+---
+
+# Helpful errors start as typed outcomes
+
+<div class="mt-1 text-xl text-[#555577]">
+  Map each expected failure to a message the customer can act on.
+</div>
+
+```ts twoslash {1-7|9-13|15-16}
+import { Data } from "effect"
+
+class EmailInUse extends Data.TaggedError("EmailInUse") {}
+class CompanyExists extends Data.TaggedError("CompanyExists") {}
+class ServiceUnavailable extends Data.TaggedError("ServiceUnavailable") {}
+
+type RegistrationFailure = EmailInUse | CompanyExists | ServiceUnavailable
+
+const messages = {
+  EmailInUse: "Sign in with this email to continue.",
+  CompanyExists: "Ask an administrator to invite you.",
+  ServiceUnavailable: "Try again in a few minutes.",
+} satisfies Record<RegistrationFailure["_tag"], string>
+
+declare const failure: RegistrationFailure
+const message = messages[failure._tag]
+//    ^?
+```
+
+<div class="typed-outcome-caption">
+  Typed failure <span>→</span> intentional message <span>→</span> useful recovery
+</div>
+
+<!--
+The previous slide showed the anatomy of a useful error message. This is
+where that specificity comes from.
+
+These are expected product outcomes, not arbitrary exception strings. Effect's
+tagged error classes give the UI a closed union of possible registration
+failures.
+
+The typed lookup table requires intentional copy for every tag. If we add
+another failure mode, TypeScript points to this map until we decide what the
+customer should see.
+
+Walk the code in three beats: define the outcomes, map every tag, then point
+to the inferred message type.
+
+Transition: typed outcomes describe what can happen. The process still needs
+capabilities that can produce those outcomes.
 -->
 
 ---
@@ -1140,6 +1218,74 @@ Timing: 42:30–44:00
 Do not claim that workflow durability automatically creates idempotency. Show
 that approval retry, reused commerce state, and duplicate invitation acceptance
 are product behaviors with tests.
+-->
+
+---
+layout: default
+title: The workflow is the company registration process
+class: workflow-code-slide
+---
+
+# The workflow is the company registration process
+
+<div class="workflow-beats">
+  <span>Create</span><i>→</i><span>Wait</span><i>→</i><span>Resume</span><i>→</i><span>Provision</span><i>→</i><span>Invite</span>
+</div>
+
+```ts {1-4|9-14|25-26|18-22}
+const registration = await submitRegistrationForReview(input)
+await start(registerCompanyWorkflow, [{
+  registrationId: String(registration.id),
+}])
+
+export async function registerCompanyWorkflow(input: WorkflowInput) {
+  "use workflow"
+
+  await notifyAwaitingApprovalStep(input) // request received email
+
+  const decision = await createHook<ApprovalDecision>({
+    token: approvalToken(input.registrationId),
+  }) // workflow suspends here
+
+  if (decision.decision !== "approved")
+    return rejectRegistrationStep(input, decision)
+
+  const approved = await approveRegistrationStep(input, decision)
+  // provisions commerce account + owner invitation
+
+  await notifyApprovedStep(input) // email with invitation link
+  return approved
+}
+
+// approval endpoint resumes the suspended workflow
+await resumeHook(approvalToken(registrationId), decision)
+```
+
+<!--
+This is a shortened slice of the production implementation across the API
+handler, workflow, and registration onboarding program.
+
+Walk it in the click order, not source order:
+
+1. The request validates and creates an awaiting-approval Registration, then
+starts the workflow. The request itself can finish.
+2. The workflow sends the request-received notifications and awaits a typed
+approval hook. Call this a durable wait, not a worker sleeping.
+3. The approval endpoint calls resumeHook with the same deterministic token.
+4. Execution continues. approveRegistrationStep provisions the Commerce account
+and issues the owner invitation. notifyApprovedStep sends the approved email
+with the invitation link.
+
+The rejection branch is intentionally present but not the focus of this pass.
+
+Production sources:
+- apps/api/lib/registration/http.ts
+- apps/api/app/registrations/[[...rest]]/route.ts
+- apps/api/workflows/register-company.ts
+- packages/registration/programs/registration-onboarding.ts
+
+Transition: because these steps are named in the language of the business, the
+same workflow gives us an observable business timeline.
 -->
 
 ---
