@@ -152,33 +152,24 @@ programming model.
 -->
 
 ---
-layout: default
+layout: image
+image: assets/composable-capabilities.png
+backgroundSize: contain
+title: Composable changes the optimization
 ---
-
-# Composable changes the optimization
-
-<div class="mt-10 grid grid-cols-5 gap-4 text-center">
-  <div class="rounded-xl border border-violet-300/50 p-5">CMS</div>
-  <div class="rounded-xl border border-blue-300/50 p-5">Commerce</div>
-  <div class="rounded-xl border border-emerald-300/50 p-5">Identity</div>
-  <div class="rounded-xl border border-amber-300/50 p-5">Marketing</div>
-  <div class="rounded-xl border border-rose-300/50 p-5">Search</div>
-  <div class="rounded-xl border border-rose-300/50 p-5">Analytics</div>
-</div>
-
-<div v-click class="mt-12 text-center text-3xl">
-  Choose the best capability for each job.
-</div>
-
-<div v-click class="mt-7 text-center text-2xl text-amber-300">
-  But who makes them one product?
-</div>
 
 <!--
 Timing: 13:00–14:30
 
-Do not present composability as inherently better. It trades suite coherence
-for provider choice and independent evolution.
+A suite gives us one platform containing all of these capabilities. Composable changes what we optimize for.
+
+Contentstack owns editorial content. commercetools owns the transactional commerce model. Algolia owns search and product discovery. Our internal systems remain the source of truth for inventory and order management.
+
+We are no longer choosing one platform. We are choosing the best owner for each capability.
+
+Do not present composability as inherently better. It trades suite coherence for provider choice and independent evolution.
+
+Transition: This is the promise businesses are buying—the ability to keep changing those choices as the business changes.
 -->
 
 ---
@@ -315,146 +306,6 @@ Transition: What development model makes that product center real?
 -->
 
 ---
-layout: two-cols-header
----
-
-# Conway's Law is an architectural input
-
-::left::
-
-## Many autonomous teams
-
-<div class="mt-6 rounded-xl border border-white/20 p-5">
-  Team boundaries<br>
-  ↓<br>
-  Service boundaries<br>
-  ↓<br>
-  Repository boundaries
-</div>
-
-::right::
-
-## One full-stack product team
-
-<div class="mt-6 rounded-xl border border-cyan-300/50 bg-cyan-300/10 p-5">
-  Customer journey<br>
-  ↓<br>
-  Product capabilities<br>
-  ↓<br>
-  One source graph
-</div>
-
-<div class="col-span-2 mt-6 text-center text-xl opacity-75">
-  Systems tend to mirror the communication structures that create them.
-</div>
-
-<!--
-Timing: 17:30–19:00
-
-This is not an argument that microservices are wrong. They optimize autonomy
-for organizations made of autonomous teams.
-
-Microservices describe runtime boundaries. Polyrepos describe source ownership.
-One does not require the other.
--->
-
----
-layout: two-cols-header
----
-
-# The product is the unit of change
-
-::left::
-
-```text
-apps/
-  web
-  api
-  email
-  storybook
-  docs
-
-packages/
-  cms
-  commerce
-  registration
-  design-system
-  commerce-commercetools
-  auth-workos
-  observability
-```
-
-::right::
-
-<div class="mt-5 text-2xl">
-  One product
-</div>
-
-<v-clicks>
-
-- Multiple experiences
-- Multiple deployables
-- Explicit package boundaries
-- Shared contracts and tests
-- One navigable change graph
-
-</v-clicks>
-
-<div v-click class="mt-8 text-xl text-cyan-200">
-  Distributed infrastructure does not require distributed product ownership.
-</div>
-
-<!--
-Timing: 19:00–20:30
-
-This is the monorepo pitch. It is not merely shared code.
-
-A product team can change UI, API, domain behavior, provider adapters, and tests
-as one coherent feature. The same topology gives coding agents the contracts and
-feedback needed to work across those boundaries safely.
--->
-
----
-layout: two-cols-header
----
-
-# Make the architecture executable
-
-::left::
-
-```json {2-5}
-{
-  "build": {
-    "dependsOn": ["^build", "typecheck", "test"]
-  }
-}
-```
-
-::right::
-
-## Turborepo supplies the feedback graph
-
-<v-clicks>
-
-- Order tasks by package dependency
-- Validate the packages a change reaches
-- Cache work that has already been proven
-- Give local development and CI one task model
-
-</v-clicks>
-
-<div class="col-span-2 mt-8 text-center text-2xl text-cyan-200">
-  Turborepo is not the architecture. It executes the architecture.
-</div>
-
-<!--
-Timing: 20:30–21:30
-
-Do not teach Turbo flags. Establish the role it plays, then prove it during the
-demos with scoped type-checking and tests.
--->
-
----
 layout: section
 ---
 
@@ -552,111 +403,447 @@ cacheLife, cacheTag, or Server Actions.
 -->
 
 ---
+layout: default
+title: One experience became many
+---
+
+<div class="absolute inset-0 overflow-hidden">
+  <img src="/assets/frontend-prototype.png" class="absolute inset-y-0 left-0 h-full w-[64%] object-cover object-left-top" />
+  <div class="absolute inset-y-0 left-0 w-[68%] bg-gradient-to-r from-transparent via-black/10 to-black"></div>
+  <div class="absolute inset-y-0 right-0 w-[42%] bg-black"></div>
+  <div class="absolute inset-y-0 left-0 z-20 w-[6px] bg-yellow-400"></div>
+</div>
+
+<div class="absolute right-16 top-24 z-10 w-[470px]">
+  <div class="text-sm font-black tracking-[0.26em] text-yellow-300">ONE EXPERIENCE</div>
+  <div class="mt-2 text-[62px] font-black leading-[0.95]">became<br>many.</div>
+
+  <div class="mt-10 space-y-4 text-xl">
+    <div class="flex items-center gap-5 border-b border-white/20 pb-3"><span class="font-mono text-yellow-300">01</span><span>Storefront</span></div>
+    <div v-click class="flex items-center gap-5 border-b border-white/20 pb-3"><span class="font-mono opacity-50">02</span><span>Dealer portal</span></div>
+    <div v-click class="flex items-center gap-5 border-b border-white/20 pb-3"><span class="font-mono opacity-50">03</span><span>Customer account</span></div>
+    <div v-click class="flex items-center gap-5 border-b border-white/20 pb-3"><span class="font-mono opacity-50">04</span><span>Whatever comes next</span></div>
+  </div>
+</div>
+
+<!--
+The Next.js demo explains why I chose the programming model. It does not answer the next product problem.
+
+With one website, almost any code organization works. Then the business asks for a dealer portal, an account experience, a campaign site, or a new channel.
+
+They serve different users, but they should still feel like the same company.
+
+Transition: What should we actually share?
+-->
+
+---
+layout: default
+title: Share the experience, not the website
+---
+
+<div class="absolute inset-0 overflow-hidden bg-black">
+  <img src="/assets/frontend-prototype.png" class="h-full w-full scale-105 object-cover opacity-25 blur-[1px]" />
+  <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-black/70 to-black"></div>
+  <div class="absolute inset-y-0 left-0 z-20 w-[6px] bg-yellow-400"></div>
+</div>
+
+<div class="absolute inset-x-20 top-24 z-10 text-center">
+  <div class="text-sm font-black tracking-[0.28em] text-yellow-300">WHAT DO WE SHARE?</div>
+  <div class="mt-5 text-[68px] font-black leading-[0.98]">The experience.</div>
+  <div class="mt-2 text-[46px] font-bold leading-none text-white/55">Not the website.</div>
+
+  <div v-click class="mx-auto mt-12 max-w-[920px] text-2xl text-white/75">
+    Navigation <span class="mx-3 text-yellow-300">·</span> Product cards <span class="mx-3 text-yellow-300">·</span> Forms <span class="mx-3 text-yellow-300">·</span> Accessibility
+  </div>
+
+  <div v-click class="mx-auto mt-9 inline-block border-y border-yellow-300 px-12 py-3 text-3xl font-black tracking-[0.18em] text-yellow-300">
+    DESIGN SYSTEM
+  </div>
+</div>
+
+<!--
+I do not want to copy the storefront. I want to reuse how our product looks and behaves: navigation, buttons, forms, product cards, accessibility, and brand rules.
+
+That is the job of the design system. It is not a warehouse of generic components. It is the shared experience across all of our channels.
+
+Transition: But a screen needs more than shared UI.
+-->
+
+---
+layout: default
+title: One screen, four systems
+---
+
+<div class="absolute inset-0 overflow-hidden bg-black">
+  <img src="/assets/product-page.png" class="absolute inset-y-0 left-0 h-full w-[72%] object-cover object-left" />
+  <div class="absolute inset-y-0 left-0 w-[76%] bg-gradient-to-r from-black/75 via-transparent to-black"></div>
+  <div class="absolute inset-y-0 right-0 w-[42%] bg-black"></div>
+  <div class="absolute inset-y-0 left-0 z-20 w-[6px] bg-yellow-400"></div>
+</div>
+
+<div class="absolute left-20 top-20 z-10">
+  <div class="text-sm font-black tracking-[0.26em] text-yellow-300">COMPOSABLE IN PRACTICE</div>
+  <div class="mt-3 text-[62px] font-black leading-[0.98]">One<br>screen.</div>
+</div>
+
+<div class="absolute right-16 top-24 z-10 w-[360px]">
+  <div class="text-sm font-black tracking-[0.26em] text-yellow-300">FOUR SYSTEMS</div>
+  <div class="mt-9 space-y-5 text-2xl font-bold">
+    <div class="border-b border-white/20 pb-3">CMS</div>
+    <div v-click class="border-b border-white/20 pb-3">Commerce</div>
+    <div v-click class="border-b border-white/20 pb-3">Identity</div>
+    <div v-click class="border-b border-white/20 pb-3">Search</div>
+  </div>
+</div>
+
+<!--
+A page is not delivered by one system.
+
+Content comes from the CMS. Products and prices come from commerce. The signed-in customer comes from identity. Search supplies discovery.
+
+Each experience combines those systems differently. This is where composable becomes concrete.
+
+Transition: The first integration is easy. The second reveals the cost.
+-->
+
+---
+layout: default
+title: Copy the screen. Copy the coupling.
+---
+
+<div class="absolute right-10 top-24 text-[150px] font-black leading-none text-white/[0.035]">COPY</div>
+
+<div class="text-sm font-black tracking-[0.26em] text-yellow-300">THE SECOND EXPERIENCE</div>
+<div class="mt-3 text-[54px] font-black leading-none">Copy the screen.<br><span class="text-white/55">Copy the coupling.</span></div>
+
+<div class="mt-14 grid grid-cols-[1fr_auto_1fr_auto_1fr] items-end gap-7">
+  <div>
+    <div class="font-mono text-[72px] font-black leading-none text-yellow-300">01</div>
+    <div class="mt-3 text-xl font-bold">Storefront</div>
+    <div class="mt-1 text-sm text-white/50">one provider integration</div>
+  </div>
+  <div class="pb-8 text-4xl text-white/25">→</div>
+  <div v-click>
+    <div class="font-mono text-[72px] font-black leading-none">02</div>
+    <div class="mt-3 text-xl font-bold">Portal</div>
+    <div class="mt-1 text-sm text-white/50">integration copied</div>
+  </div>
+  <div v-click class="pb-8 text-4xl text-white/25">→</div>
+  <div v-click>
+    <div class="font-mono text-[72px] font-black leading-none text-rose-300">04</div>
+    <div class="mt-3 text-xl font-bold">Next channels</div>
+    <div class="mt-1 text-sm text-rose-200/70">four places to repair</div>
+  </div>
+</div>
+
+<div v-click class="mt-10 border-l-4 border-rose-400 pl-5 text-2xl font-bold text-rose-200">One CMS change. Four repairs.</div>
+
+<!--
+For the first website, wiring Contentstack directly into the page feels efficient.
+
+Then the second experience needs the same hero. Do we copy the query, the image mapping, and the link mapping? When the CMS model changes, how many screens do we repair?
+
+Transition: We do not need a universal provider API. We need one place where provider-shaped data becomes product-shaped data.
+-->
+
+---
+layout: default
+title: Translate once. Render everywhere.
+---
+
+<div class="absolute inset-0 overflow-hidden bg-black">
+  <div class="absolute inset-y-0 left-0 w-[49%] bg-[#050812]"></div>
+  <img src="/assets/frontend-prototype.png" class="absolute inset-y-0 right-0 h-full w-[51%] object-cover object-center" />
+  <div class="absolute inset-y-0 right-0 w-[51%] bg-gradient-to-r from-black/50 via-transparent to-transparent"></div>
+  <div class="absolute inset-y-0 left-0 z-20 w-[6px] bg-yellow-400"></div>
+  <div class="absolute bottom-0 left-[49%] top-0 z-10 w-px bg-yellow-300/80"></div>
+</div>
+
+<div class="absolute left-16 top-16 z-10 w-[405px]">
+  <div class="text-sm font-black tracking-[0.25em] text-yellow-300">PROVIDER CODE</div>
+  <div class="mt-3 text-[52px] font-black leading-[0.96]">Translate<br>once.</div>
+
+  <div class="mt-8 rounded-lg border border-yellow-300/30 bg-black/75 p-4 font-mono text-[12px] leading-6 shadow-2xl">
+    <span class="text-violet-300">const</span> data = readFragment(...)<br>
+    <span class="text-violet-300">const</span> image = getNodesFromConnection(...)<br><br>
+    <span class="text-violet-300">return</span> &lt;HeroSectionComponent<br>
+    &nbsp;&nbsp;image={image}<br>
+    &nbsp;&nbsp;ctaLinks={getLinkProps(data.cta)}<br>
+    &nbsp;&nbsp;title={data.title ?? ""}<br>
+    /&gt;
+  </div>
+</div>
+
+<div class="absolute bottom-20 right-16 z-10 text-right">
+  <div class="text-sm font-black tracking-[0.25em] text-yellow-300">SHARED PRODUCT UI</div>
+  <div class="mt-2 text-[46px] font-black leading-none text-white drop-shadow-lg">Render everywhere.</div>
+</div>
+
+<div v-click class="absolute left-[49%] top-1/2 z-20 -translate-x-1/2 -translate-y-1/2 rotate-90 whitespace-nowrap bg-yellow-300 px-4 py-2 text-xs font-black tracking-[0.12em] text-black">
+  CHANGE STOPS HERE
+</div>
+
+<!--
+This is the practical split, using the real Hero adapter code.
+
+The code on the left speaks Contentstack. It owns the fragment, reads provider output, and translates images, links, and rich text.
+
+The UI on the right receives normal props and decides how the hero looks.
+
+Replacing a provider is never free. We are not pretending we can swap Contentstack tomorrow with one configuration change. We are making sure a Contentstack change does not rewrite every hero, page, and experience.
+
+Transition: Now let us see how this fits into the whole application.
+-->
+
+---
 layout: image
 image: assets/rendering-models.png
 backgroundSize: contain
-title: Where does composition happen?
+title: Composition moves into the application
 ---
 
 <!--
-Use the Drupal side as familiar ground, then show that composition moves into
-the application without giving up caching, streaming, or mutations.
+Drupal and Magento put composition inside the platform.
+
+With Next.js, composition moves into the application. React can combine UI, data, streaming, and mutations without giving up server rendering.
+
+Transition: Once composition lives in our application, we need a clear way to keep provider details from spreading through it.
 -->
 
 ---
 layout: image
 image: assets/rendering-layers.png
 backgroundSize: contain
-title: Structured content becomes product UI
+title: This is our UI architecture
 ---
 
 <!--
-Timing: 25:30–27:30
+Now we can name the jobs the audience has already seen.
 
-The CMS component is not necessarily the UI component. The adapter declares
-its data, reads provider output, and maps it into stable design-system props.
+The experience decides what appears on the page. Provider components get and translate CMS or commerce data. The design system renders the shared product UI.
 
-The dynamic product collection shows that CMS and commerce can coexist in one
-React tree without becoming the same domain.
+The Product Collection is the best example: the editor chooses it in the CMS, commerce supplies the products, and the design system decides how they look.
+
+Transition: We also want provider changes to fail in the smallest possible place.
 -->
 
 ---
 layout: default
+title: Break one place. Not every screen.
 ---
 
-# Make the content boundary executable
+<div class="text-sm font-black tracking-[0.26em] text-yellow-300">PLAN FOR CHANGE</div>
+<div class="mt-3 text-[62px] font-black leading-[0.96]">Break one place.<br><span class="text-white/45">Not every screen.</span></div>
 
-<div class="mt-9 grid grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr] items-center gap-3 text-center text-sm">
-  <div class="rounded-xl border border-white/20 p-5">CMS GraphQL<br>schema</div>
-  <div class="text-2xl text-cyan-200">→</div>
-  <div class="rounded-xl border border-white/20 p-5">Typed component<br>fragment</div>
-  <div class="text-2xl text-cyan-200">→</div>
-  <div class="rounded-xl border border-white/20 p-5">Mapping<br>adapter</div>
-  <div class="text-2xl text-cyan-200">→</div>
-  <div class="rounded-xl border border-cyan-300/50 bg-cyan-300/10 p-5">Design-system<br>props</div>
+<div class="mt-16 flex items-center gap-6 whitespace-nowrap text-xl font-bold">
+  <div class="text-yellow-300">CMS schema</div>
+  <div class="text-white/25">→</div>
+  <div class="relative border-b-2 border-rose-400 pb-2">
+    typed fragment
+    <div v-click class="absolute -right-5 -top-8 text-6xl font-black text-rose-400">×</div>
+  </div>
+  <div class="text-white/25">→</div>
+  <div class="text-white/35">translator → shared UI → every experience</div>
 </div>
 
-<div class="mt-8 grid grid-cols-2 gap-6">
-  <div class="rounded-xl border border-white/20 p-5">
-    <div class="font-bold">Schema changes</div>
-    <div class="mt-2 opacity-70">Fields, nullability, unions, relationships</div>
-  </div>
-  <div class="rounded-xl border border-cyan-300/50 bg-cyan-300/10 p-5">
-    <div class="font-bold">Compiler feedback</div>
-    <div class="mt-2 opacity-70">The invalid query or mapping fails before production</div>
-  </div>
-</div>
-
-<div v-click class="mt-6 text-center text-2xl text-cyan-200">
-  Part I types the data contract.
+<div v-click class="mt-16 max-w-[900px] border-l-4 border-yellow-300 pl-6 text-3xl font-bold leading-tight">
+  TypeScript points to the repair<br><span class="text-white/45">before users ever see the break.</span>
 </div>
 
 <!--
-Timing: 27:30–29:00
+This is the practical payoff of the typed GraphQL fragment.
 
-Present gql.tada as supporting evidence, not the slide subject. The production
-promise is that authored content and rendered UI have a verifiable boundary.
+When a CMS field changes, the compiler points to the query or translation that no longer works. We repair the provider-facing component before the change reaches every screen.
+
+This is not abstraction for its own sake. It gives provider change a clear stopping point.
+
+Transition: Let us prove it with one real experience change.
 -->
 
 ---
-layout: two-cols-header
+layout: default
+title: Demo I — Change one field. Follow the feature.
 ---
 
-# Demo I — A typed experience change
+<div class="text-sm font-black tracking-[0.28em] text-yellow-300">DEMO I</div>
+<div class="mt-3 text-[58px] font-black leading-[0.98]">Change one field.<br><span class="text-white/50">Follow the feature.</span></div>
 
-::left::
+<div class="mt-16 flex items-center justify-between font-mono text-[18px] font-bold">
+  <span>LandingPage</span>
+  <span class="text-yellow-300">→</span>
+  <span>ComponentRenderer</span>
+  <span class="text-yellow-300">→</span>
+  <span>Hero adapter</span>
+  <span class="text-yellow-300">→</span>
+  <span>Shared Hero</span>
+</div>
 
-## Follow the feature
+<div v-click class="mt-14 border-y border-white/20 py-5 text-center text-2xl font-bold">
+  break <span class="mx-4 text-yellow-300">→</span> compiler points <span class="mx-4 text-yellow-300">→</span> repair <span class="mx-4 text-yellow-300">→</span> typecheck
+</div>
 
-1. Render the landing page or PDP
-2. Trace `LandingPage`
-3. Enter `ComponentRenderer`
-4. Inspect one CMS adapter
-5. Arrive at the design system
-
-::right::
-
-## Prove the boundary
-
-1. Reveal an invalid GraphQL field
-2. Show the TypeScript diagnostic
-3. Restore the field
-4. Run the scoped Turbo type-check
-
-```bash
-pnpm turbo typecheck --filter=web
-```
+<div v-click class="mt-9 text-center font-mono text-lg text-white/55">pnpm turbo typecheck --filter=web</div>
 
 <!--
-Timing: 29:00–34:00
-
-Useful paths:
+Follow one feature through the real code:
 - packages/cms/components/pages/landing-page.tsx
 - packages/cms/components/component-renderer.tsx
 - packages/cms/components/blocks/hero-section.tsx
+- packages/design-system/components/cms/blocks/hero-section.tsx
 
-Prewarm the Turbo cache before the talk. Keep a screenshot or recording of the
-rendering outcome and compiler diagnostic as a fallback.
+Start with the rendered landing page. Trace the Hero from the CMS fragment, through the translation, into ordinary design-system props.
+
+Then show DynamicProductCollection: the CMS supplies the heading and category, commerce supplies products, and the shared ProductCollection renders them.
+
+Break one GraphQL field, show the TypeScript diagnostic, restore it, and run the scoped Turbo type-check.
+
+After the demo say: This looked like one UI change. It crossed the CMS, commerce, shared UI, website, and tests. Now the question is not only where the files live. It is how many people and repositories must coordinate to ship the change.
+
+Transition: This is where Conway's Law matters.
+-->
+
+---
+layout: default
+title: Parse, don’t validate.
+---
+
+<div class="absolute inset-0 overflow-hidden bg-[#05070d]">
+  <div class="absolute -right-32 -top-40 h-[520px] w-[520px] rounded-full bg-yellow-300/10 blur-3xl"></div>
+  <div class="absolute bottom-0 left-0 h-[7px] w-full bg-yellow-300"></div>
+</div>
+
+<div class="absolute left-16 top-14 z-10 text-sm font-black tracking-[0.28em] text-yellow-300">
+  TYPE SAFETY AT THE BOUNDARY
+</div>
+
+<div class="absolute left-16 top-28 z-10 w-[980px]">
+  <div class="text-[64px] font-black leading-[0.96] tracking-[-0.035em]">
+    Parse, don’t validate.
+  </div>
+
+  <div class="mt-12 border-l-4 border-yellow-300 pl-8 text-[32px] font-semibold leading-[1.22] text-white/85">
+    “The difference between <span class="text-white">validation</span> and
+    <span class="text-yellow-300">parsing</span><br>
+    lies almost entirely in how information<br>
+    is preserved.”
+  </div>
+</div>
+
+<div class="absolute bottom-16 left-16 z-10 flex items-end gap-5">
+  <div class="h-12 w-12 rounded-full border border-yellow-300/60 bg-yellow-300/10 text-center text-2xl font-black leading-[48px] text-yellow-300">AK</div>
+  <div>
+    <div class="text-lg font-bold text-white">Alexis King</div>
+    <div class="mt-1 text-sm text-white/55"><em>Parse, don’t validate</em> · November 5, 2019</div>
+    <div class="mt-1 font-mono text-[12px] text-yellow-300/75">lexi-lambda.github.io/blog/2019/11/05/parse-don-t-validate/</div>
+  </div>
+</div>
+
+<!--
+We often say validation, but a yes-or-no answer is not the real goal.
+
+The goal is to turn less-structured, untrusted input into a more precise value and preserve what we learned. A schema gives us that value—or a structured failure—at the boundary.
+
+Zod does this for server-action inputs. Effect Schema does it for form, HTTP, provider, and persisted data. Once parsing succeeds, the rest of the product works with trusted values instead of repeating defensive checks.
+
+Source: Alexis King, “Parse, don’t validate,” November 5, 2019.
+https://lexi-lambda.github.io/blog/2019/11/05/parse-don-t-validate/
+
+Transition: We now know how code can preserve knowledge across a boundary. The next question is whether our team and repository structure make those boundaries easy to maintain.
+-->
+
+---
+layout: default
+title: "Conway's Law: code follows communication"
+---
+
+<div class="text-sm font-black tracking-[0.26em] text-yellow-300">CONWAY’S LAW</div>
+<div class="mt-3 text-[54px] font-black leading-none">Code follows communication.</div>
+
+<div class="mt-16 grid grid-cols-[1fr_1px_1fr] gap-14">
+  <div class="text-white/45">
+    <div class="text-sm font-black tracking-[0.2em]">MANY AUTONOMOUS TEAMS</div>
+    <div class="mt-8 text-[46px] font-black leading-[1.05]">many owners<br>many repos</div>
+    <div class="mt-6 text-lg">Optimize for independent change.</div>
+  </div>
+  <div class="bg-white/15"></div>
+  <div v-click>
+    <div class="text-sm font-black tracking-[0.2em] text-yellow-300">ONE PRODUCT TEAM</div>
+    <div class="mt-8 text-[46px] font-black leading-[1.05]">one journey<br><span class="text-yellow-300">one source graph</span></div>
+    <div class="mt-6 text-lg text-white/65">Runtime can be distributed.<br>Product ownership does not have to be.</div>
+  </div>
+</div>
+
+<!--
+This is not an argument that microservices are wrong. They are useful when separate teams need separate ownership.
+
+But one full-stack product team is changing the CMS integration, commerce integration, shared UI, application, and tests together.
+
+The code should make that whole change easy to see and prove.
+
+Runtime services can still be distributed. Product ownership does not have to be.
+-->
+
+---
+layout: default
+title: The product is the unit of change
+---
+
+<div class="text-sm font-black tracking-[0.26em] text-yellow-300">MONOREPO</div>
+<div class="mt-3 text-[58px] font-black leading-[0.98]">One product.<br><span class="text-white/45">One change graph.</span></div>
+
+<div class="mt-14 grid grid-cols-2 gap-16">
+  <div>
+    <div class="border-b border-white/20 pb-3 text-sm font-black tracking-[0.2em] text-white/45">WHAT SHIPS</div>
+    <div class="mt-6 text-[30px] font-bold leading-[1.55]">web · api · email<br>storybook · docs</div>
+  </div>
+  <div v-click>
+    <div class="border-b border-yellow-300/50 pb-3 text-sm font-black tracking-[0.2em] text-yellow-300">WHAT THE PRODUCT SHARES</div>
+    <div class="mt-6 text-[30px] font-bold leading-[1.55]">CMS · commerce · registration<br>design system · provider adapters</div>
+  </div>
+</div>
+
+<!--
+This is the monorepo pitch. It is not merely shared code.
+
+A product team can change UI, API, product behavior, provider integrations, and tests as one coherent feature.
+
+Apps are the things we run and ship. Packages are the product knowledge and integrations they share.
+
+Distributed infrastructure does not require distributed product ownership.
+-->
+
+---
+layout: default
+title: One change. One feedback graph.
+---
+
+<div class="text-sm font-black tracking-[0.26em] text-yellow-300">TURBOREPO</div>
+<div class="mt-3 text-[58px] font-black leading-[0.98]">One change.<br><span class="text-white/45">One feedback graph.</span></div>
+
+<div class="mt-16 grid grid-cols-[auto_auto_1fr_auto_auto] items-center gap-8">
+  <div class="font-mono text-[34px] font-black text-yellow-300">CHANGE</div>
+  <div class="text-4xl text-white/25">→</div>
+  <div class="grid grid-cols-3 gap-6 text-center font-mono text-[22px] font-bold">
+    <div>^build</div>
+    <div>typecheck</div>
+    <div>test</div>
+  </div>
+  <div class="text-4xl text-white/25">→</div>
+  <div class="font-mono text-[34px] font-black">BUILD</div>
+</div>
+
+<div class="mt-10 text-center font-mono text-lg text-white/45">"dependsOn": ["^build", "typecheck", "test"]</div>
+
+<div v-click class="mt-10 border-t border-white/20 pt-6 text-center text-2xl font-bold">Follow the package graph. Reuse work that already passed.</div>
+
+<!--
+Do not teach Turbo flags here.
+
+The architecture already says which packages depend on which. Turbo follows that graph to order upstream builds, type-checks, tests, and the final build.
+
+Caching reuses work that has already been proven.
+
+Turbo is not the architecture. It executes the architecture.
 -->
 
 ---
