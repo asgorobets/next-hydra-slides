@@ -14,16 +14,40 @@ duration: 60min
 timer: countdown
 transition: fade
 fonts:
-  sans: Inter
+  sans: Raleway
   mono: JetBrains Mono
 defaults:
   layout: default
 ---
 
-Composable without the tax
+<div class="absolute inset-0 overflow-hidden bg-[#08006a]">
+  <div aria-hidden="true" class="absolute -right-[118px] top-[76px] h-[470px] w-[410px] bg-[#ff1a31]" style="clip-path: polygon(25% 6.7%, 75% 6.7%, 100% 50%, 75% 93.3%, 25% 93.3%, 0 50%)">
+    <div class="absolute inset-[7px] bg-[#08006a]" style="clip-path: inherit"></div>
+  </div>
+  <div aria-hidden="true" class="absolute right-[28px] top-[328px] h-[350px] w-[304px] bg-white" style="clip-path: polygon(25% 6.7%, 75% 6.7%, 100% 50%, 75% 93.3%, 25% 93.3%, 0 50%)">
+    <div class="absolute inset-[6px] bg-[#08006a]" style="clip-path: inherit"></div>
+  </div>
+  <div aria-hidden="true" class="absolute right-[168px] top-[106px] h-[116px] w-[102px] bg-[#2180ff]" style="clip-path: polygon(25% 6.7%, 75% 6.7%, 100% 50%, 75% 93.3%, 25% 93.3%, 0 50%)"></div>
+</div>
 
-Alexei Gorobet
-Director of Engineering @ JAKALA
+<div class="absolute left-16 top-[154px] z-10 max-w-[820px]">
+  <div class="text-sm font-extrabold tracking-[0.32em] text-[#ff4d5a]">
+    NEXT HYDRA
+  </div>
+
+  <h1 class="mt-7 !max-w-[790px] !text-[72px] !font-bold !leading-[0.96] !tracking-[-0.035em] !text-white">
+    Composable<br>without the tax.
+  </h1>
+
+  <div class="mt-9 h-[5px] w-24 bg-[#ff1a31]"></div>
+
+  <div class="mt-9 text-2xl font-semibold text-white">
+    Alexei Gorobet
+  </div>
+  <div class="mt-1 text-lg text-white/65">
+    Director of Engineering @ JAKALA
+  </div>
+</div>
 
 ---
 layout: image-right
@@ -201,6 +225,7 @@ Transition: But that freedom has an organizational prerequisite.
 ---
 layout: default
 title: "You are the architect"
+class: no-footer
 ---
 
 <div class="grid h-full grid-cols-2 items-start gap-7 pt-2">
@@ -230,17 +255,90 @@ title: "You are the architect"
 </div>
 
 <!--
-Hold on the first image: the business has a new digital experience to deliver,
-and someone has to turn that ambition into a production system.
+Hold on the first image: the business has a new digital experience to deliver, and someone has to turn that ambition into a production system.
 
-[click] The providers supply excellent individual pieces. They do not supply
-the cross-provider architecture, operating model, or instruction manual.
+[click] The providers supply excellent individual pieces. They do not supply the cross-provider architecture, operating model, or instruction manual.
 
-This is where the composable tax begins: making independent capabilities behave
-like one coherent product.
+This is where the composable tax begins: making independent capabilities behave like one coherent product.
 
-Transition: Gartner has a name for what happens when the organization is not
-ready to own that responsibility.
+Transition: And the pile of pieces is only the starting point. This is what you are actually expected to build.
+-->
+
+---
+layout: default
+title: Now build the castle
+class: no-footer
+---
+
+<div class="flex h-full flex-col items-center justify-center pb-6">
+  <div class="mb-3 text-sm font-extrabold uppercase tracking-[0.28em] text-cyan-300">
+    The target
+  </div>
+
+  <h1 class="m-0 max-w-4xl text-center text-5xl font-black leading-[1.04]">
+    Now build the castle.
+  </h1>
+
+  <div class="mt-10 flex h-64 w-[78%] flex-col items-center justify-center rounded-[2rem] border-2 border-dashed border-cyan-300/45 bg-white/[0.035] text-center shadow-[0_24px_80px_rgba(0,0,0,0.28)]">
+    <div class="text-xs font-extrabold uppercase tracking-[0.3em] text-cyan-300/75">
+      Visual placeholder
+    </div>
+    <div class="mt-4 text-3xl font-bold text-white/90">
+      A giant, interconnected LEGO castle
+    </div>
+    <div class="mt-3 text-lg text-white/55">
+      One experience · many dependent pieces · no instruction manual
+    </div>
+  </div>
+</div>
+
+<!--
+The pile of pieces is not the outcome. The outcome is a complex digital experience where every tower, bridge, and doorway has to work together.
+
+The individual pieces may be excellent. But someone still has to decide how the whole castle fits, how it changes, and how it stays standing.
+
+This slide is a visual placeholder. Replace it later with the giant LEGO castle image.
+
+Transition: Before I can assemble any of it, I have to make the first set of technology choices. Where do I start?
+-->
+
+---
+layout: image
+image: assets/place-your-bets.png
+backgroundSize: cover
+title: Where do I start?
+---
+
+<div class="absolute inset-0 bg-gradient-to-b from-[#07152e]/25 via-transparent to-[#07152e]/20"></div>
+
+<div class="absolute left-12 top-10 max-w-[420px]">
+  <div class="text-[3.25rem] font-black leading-none tracking-[-0.04em] text-white drop-shadow-2xl">
+    Where do I start?
+  </div>
+  <div class="mt-3 text-xl font-bold uppercase tracking-[0.18em] text-cyan-300 drop-shadow-xl">
+    Place your bets.
+  </div>
+</div>
+
+<div class="absolute inset-x-6 bottom-[4.7rem] grid grid-cols-6 gap-2.5">
+  <div class="rotate-[-7deg] rounded-xl border border-cyan-200/65 bg-[#07152e]/90 px-2 py-3 text-center text-lg font-black text-white shadow-2xl backdrop-blur-sm">Next.js</div>
+  <div class="rotate-[-4deg] rounded-xl border border-cyan-200/65 bg-[#07152e]/90 px-2 py-3 text-center text-lg font-black text-white shadow-2xl backdrop-blur-sm">React</div>
+  <div class="rotate-[-1deg] rounded-xl border border-cyan-200/65 bg-[#07152e]/90 px-2 py-3 text-center text-lg font-black text-white shadow-2xl backdrop-blur-sm">Drupal</div>
+  <div class="rotate-[1deg] rounded-xl border border-cyan-200/65 bg-[#07152e]/90 px-2 py-3 text-center text-base font-black text-white shadow-2xl backdrop-blur-sm">commercetools</div>
+  <div class="rotate-[4deg] rounded-xl border border-cyan-200/65 bg-[#07152e]/90 px-2 py-3 text-center text-lg font-black text-white shadow-2xl backdrop-blur-sm">Contentful</div>
+  <div class="rotate-[7deg] rounded-xl border border-cyan-200/65 bg-[#07152e]/90 px-2 py-3 text-center text-base font-black text-white shadow-2xl backdrop-blur-sm">Contentstack</div>
+</div>
+
+<!--
+This is the first feeling composable creates: choice.
+
+I can choose the framework, the rendering model, the CMS, the commerce engine, and the integration approach. But those choices are not independent. Every bet changes the shape of the system I will own.
+
+The joke is that these names are not even choices on the same axis. React is a UI library. Next.js is an application framework. Drupal can be a CMS or a platform. The providers solve different parts of the problem.
+
+The promise is freedom to choose. The tax is that I now own the consequences of all those choices working together.
+
+Transition: Gartner has a name for what happens when an organization makes all these bets before it is ready to own the system.
 -->
 
 ---
@@ -327,28 +425,28 @@ layout: default
 
 # A page is not static or dynamic
 
-<div class="mt-7 grid grid-cols-4 gap-4 text-center">
-  <div class="col-span-4 rounded-xl border border-emerald-300/50 bg-emerald-300/10 p-4">
+<div class="mt-6 grid grid-cols-4 gap-3 text-center">
+  <div class="col-span-4 rounded-lg border border-emerald-300/50 bg-emerald-300/10 p-3">
     Cached product shell
   </div>
-  <div class="col-span-2 rounded-xl border border-blue-300/50 bg-blue-300/10 p-7">
-    Product media<br><span class="text-sm opacity-65">cached content</span>
+  <div class="col-span-2 rounded-lg border border-blue-300/50 bg-blue-300/10 p-5">
+    Product media<br><span class="text-sm opacity-70">cached content</span>
   </div>
-  <div class="rounded-xl border border-violet-300/50 bg-violet-300/10 p-7">
-    Price<br><span class="text-sm opacity-65">market + customer</span>
+  <div class="rounded-lg border border-violet-300/50 bg-violet-300/10 p-5">
+    Price<br><span class="text-sm opacity-70">market + customer</span>
   </div>
-  <div class="rounded-xl border border-amber-300/50 bg-amber-300/10 p-7">
-    Account<br><span class="text-sm opacity-65">authenticated</span>
+  <div class="rounded-lg border border-amber-300/50 bg-amber-300/10 p-5">
+    Account<br><span class="text-sm opacity-70">authenticated</span>
   </div>
-  <div class="col-span-3 rounded-xl border border-white/20 p-5">
+  <div class="col-span-3 rounded-lg border border-white/20 p-4">
     Description and merchandising content
   </div>
-  <div class="rounded-xl border border-rose-300/50 bg-rose-300/10 p-5">
-    Inventory<br><span class="text-sm opacity-65">dynamic</span>
+  <div class="rounded-lg border border-rose-300/50 bg-rose-300/10 p-4">
+    Inventory<br><span class="text-sm opacity-70">dynamic</span>
   </div>
 </div>
 
-<div v-click class="mt-6 text-center text-2xl text-cyan-200">
+<div v-click class="mt-4 text-center text-[26px] font-semibold text-cyan-200">
   Each component has its own lifetime.
 </div>
 
@@ -379,20 +477,35 @@ layout: default
 
 # One programming model across the page
 
-<div class="mt-10 grid grid-cols-5 gap-3 text-center">
-  <div class="rounded-xl border border-cyan-300/50 p-5">React Server<br>Components</div>
-  <div class="rounded-xl border border-cyan-300/50 p-5">Client<br>React</div>
-  <div class="rounded-xl border border-cyan-300/50 p-5">Suspense &<br>streaming</div>
-  <div class="rounded-xl border border-cyan-300/50 p-5">Server<br>Actions</div>
-  <div class="rounded-xl border border-cyan-300/50 p-5">Cache<br>Components</div>
+<div class="mt-11 grid grid-cols-5 border-y border-white/20 py-8 text-center">
+  <div class="px-4">
+    <div class="font-mono text-sm font-black text-yellow-300">01</div>
+    <div class="mt-3 text-[23px] font-semibold leading-tight">React Server<br>Components</div>
+  </div>
+  <div class="border-l border-white/20 px-4">
+    <div class="font-mono text-sm font-black text-yellow-300">02</div>
+    <div class="mt-3 text-[23px] font-semibold leading-tight">Client<br>React</div>
+  </div>
+  <div class="border-l border-white/20 px-4">
+    <div class="font-mono text-sm font-black text-yellow-300">03</div>
+    <div class="mt-3 text-[23px] font-semibold leading-tight">Suspense &<br>streaming</div>
+  </div>
+  <div class="border-l border-white/20 px-4">
+    <div class="font-mono text-sm font-black text-yellow-300">04</div>
+    <div class="mt-3 text-[23px] font-semibold leading-tight">Server<br>Actions</div>
+  </div>
+  <div class="border-l border-white/20 px-4">
+    <div class="font-mono text-sm font-black text-yellow-300">05</div>
+    <div class="mt-3 text-[23px] font-semibold leading-tight">Cache<br>Components</div>
+  </div>
 </div>
 
-<div v-click class="mt-12 text-center text-3xl">
-  React composes UI, data, mutations, and rendering boundaries.
+<div v-click class="mt-10 text-center text-3xl">
+  React composes UI, data, mutations, and rendering.
 </div>
 
-<div v-click class="mt-7 text-center text-xl opacity-70">
-  Next.js restores an opinionated full-stack model around that composition.
+<div v-click class="mt-5 text-center text-xl text-white/65">
+  Next.js supplies one full-stack programming model for that composition.
 </div>
 
 <!--
@@ -405,24 +518,25 @@ cacheLife, cacheTag, or Server Actions.
 ---
 layout: default
 title: One experience became many
+class: no-footer
 ---
 
-<div class="absolute inset-0 overflow-hidden">
-  <img src="/assets/frontend-prototype.png" class="absolute inset-y-0 left-0 h-full w-[64%] object-cover object-left-top" />
-  <div class="absolute inset-y-0 left-0 w-[68%] bg-gradient-to-r from-transparent via-black/10 to-black"></div>
-  <div class="absolute inset-y-0 right-0 w-[42%] bg-black"></div>
+<div class="absolute inset-0 overflow-hidden bg-[#08006a]">
+  <img src="/assets/frontend-prototype.png" class="absolute inset-y-0 left-0 h-full w-[58%] object-cover object-left-top" />
+  <div class="absolute inset-y-0 left-0 w-[64%] bg-gradient-to-r from-transparent via-[#08006a]/20 to-[#08006a]"></div>
+  <div class="absolute inset-y-0 right-0 w-[45%] bg-[#08006a]"></div>
   <div class="absolute inset-y-0 left-0 z-20 w-[6px] bg-yellow-400"></div>
 </div>
 
-<div class="absolute right-16 top-24 z-10 w-[470px]">
+<div class="absolute left-[61%] top-20 z-10 w-[34%]">
   <div class="text-sm font-black tracking-[0.26em] text-yellow-300">ONE EXPERIENCE</div>
-  <div class="mt-2 text-[62px] font-black leading-[0.95]">became<br>many.</div>
+  <div class="mt-3 text-[56px] font-black leading-[0.93]">became<br>many.</div>
 
-  <div class="mt-10 space-y-4 text-xl">
+  <div class="mt-8 space-y-3 text-xl">
     <div class="flex items-center gap-5 border-b border-white/20 pb-3"><span class="font-mono text-yellow-300">01</span><span>Storefront</span></div>
-    <div v-click class="flex items-center gap-5 border-b border-white/20 pb-3"><span class="font-mono opacity-50">02</span><span>Dealer portal</span></div>
-    <div v-click class="flex items-center gap-5 border-b border-white/20 pb-3"><span class="font-mono opacity-50">03</span><span>Customer account</span></div>
-    <div v-click class="flex items-center gap-5 border-b border-white/20 pb-3"><span class="font-mono opacity-50">04</span><span>Whatever comes next</span></div>
+    <div v-click class="flex items-center gap-5 border-b border-white/20 pb-3"><span class="font-mono text-white/65">02</span><span>Dealer portal</span></div>
+    <div v-click class="flex items-center gap-5 border-b border-white/20 pb-3"><span class="font-mono text-white/65">03</span><span>Customer account</span></div>
+    <div v-click class="flex items-center gap-5 border-b border-white/20 pb-3"><span class="font-mono text-white/65">04</span><span>Whatever comes next</span></div>
   </div>
 </div>
 
@@ -439,6 +553,7 @@ Transition: What should we actually share?
 ---
 layout: default
 title: Share the experience, not the website
+class: no-footer
 ---
 
 <div class="absolute inset-0 overflow-hidden bg-black">
@@ -472,6 +587,7 @@ Transition: But a screen needs more than shared UI.
 ---
 layout: default
 title: One screen, four systems
+class: no-footer
 ---
 
 <div class="absolute inset-0 overflow-hidden bg-black">
@@ -549,12 +665,13 @@ Transition: We do not need a universal provider API. We need one place where pro
 ---
 layout: default
 title: Translate once. Render everywhere.
+class: no-footer
 ---
 
-<div class="absolute inset-0 overflow-hidden bg-black">
-  <div class="absolute inset-y-0 left-0 w-[49%] bg-[#050812]"></div>
+<div class="absolute inset-0 overflow-hidden bg-[#08006a]">
+  <div class="absolute inset-y-0 left-0 w-[49%] bg-[#050044]"></div>
   <img src="/assets/frontend-prototype.png" class="absolute inset-y-0 right-0 h-full w-[51%] object-cover object-center" />
-  <div class="absolute inset-y-0 right-0 w-[51%] bg-gradient-to-r from-black/50 via-transparent to-transparent"></div>
+  <div class="absolute inset-y-0 right-0 w-[51%] bg-gradient-to-r from-[#08006a]/65 via-transparent to-transparent"></div>
   <div class="absolute inset-y-0 left-0 z-20 w-[6px] bg-yellow-400"></div>
   <div class="absolute bottom-0 left-[49%] top-0 z-10 w-px bg-yellow-300/80"></div>
 </div>
@@ -563,7 +680,7 @@ title: Translate once. Render everywhere.
   <div class="text-sm font-black tracking-[0.25em] text-yellow-300">PROVIDER CODE</div>
   <div class="mt-3 text-[52px] font-black leading-[0.96]">Translate<br>once.</div>
 
-  <div class="mt-8 rounded-lg border border-yellow-300/30 bg-black/75 p-4 font-mono text-[12px] leading-6 shadow-2xl">
+  <div class="mt-8 rounded-lg border border-yellow-300/30 bg-[#08006a]/95 p-4 font-mono text-[12px] leading-6">
     <span class="text-violet-300">const</span> data = readFragment(...)<br>
     <span class="text-violet-300">const</span> image = getNodesFromConnection(...)<br><br>
     <span class="text-violet-300">return</span> &lt;HeroSectionComponent<br>
@@ -574,9 +691,9 @@ title: Translate once. Render everywhere.
   </div>
 </div>
 
-<div class="absolute bottom-20 right-16 z-10 text-right">
+<div class="absolute bottom-[74px] right-0 z-10 w-[51%] bg-[#08006a]/94 px-10 py-6 text-right">
   <div class="text-sm font-black tracking-[0.25em] text-yellow-300">SHARED PRODUCT UI</div>
-  <div class="mt-2 text-[46px] font-black leading-none text-white drop-shadow-lg">Render everywhere.</div>
+  <div class="mt-2 text-[42px] font-black leading-none text-white">Render everywhere.</div>
 </div>
 
 <div v-click class="absolute left-[49%] top-1/2 z-20 -translate-x-1/2 -translate-y-1/2 rotate-90 whitespace-nowrap bg-yellow-300 px-4 py-2 text-xs font-black tracking-[0.12em] text-black">
@@ -635,7 +752,7 @@ title: Break one place. Not every screen.
 <div class="text-sm font-black tracking-[0.26em] text-yellow-300">PLAN FOR CHANGE</div>
 <div class="mt-3 text-[62px] font-black leading-[0.96]">Break one place.<br><span class="text-white/45">Not every screen.</span></div>
 
-<div class="mt-16 flex items-center gap-6 whitespace-nowrap text-xl font-bold">
+<div class="mt-14 flex items-center gap-6 whitespace-nowrap text-xl font-bold">
   <div class="text-yellow-300">CMS schema</div>
   <div class="text-white/25">→</div>
   <div class="relative border-b-2 border-rose-400 pb-2">
@@ -643,11 +760,11 @@ title: Break one place. Not every screen.
     <div v-click class="absolute -right-5 -top-8 text-6xl font-black text-rose-400">×</div>
   </div>
   <div class="text-white/25">→</div>
-  <div class="text-white/35">translator → shared UI → every experience</div>
+  <div class="text-white/65">translator → shared UI → every experience</div>
 </div>
 
-<div v-click class="mt-16 max-w-[900px] border-l-4 border-yellow-300 pl-6 text-3xl font-bold leading-tight">
-  TypeScript points to the repair<br><span class="text-white/45">before users ever see the break.</span>
+<div v-click class="mt-14 max-w-[900px] border-l-4 border-yellow-300 pl-6 text-3xl font-bold leading-tight">
+  TypeScript points to the repair<br><span class="text-white/55">before users ever see the break.</span>
 </div>
 
 <!--
@@ -707,7 +824,7 @@ layout: default
 title: Parse, don’t validate.
 ---
 
-<div class="absolute inset-0 overflow-hidden bg-[#05070d]">
+<div class="absolute inset-0 overflow-hidden bg-[#08006a]">
   <div class="absolute -right-32 -top-40 h-[520px] w-[520px] rounded-full bg-yellow-300/10 blur-3xl"></div>
   <div class="absolute bottom-0 left-0 h-[7px] w-full bg-yellow-300"></div>
 </div>
@@ -723,14 +840,14 @@ title: Parse, don’t validate.
 
   <div class="mt-12 border-l-4 border-yellow-300 pl-8 text-[32px] font-semibold leading-[1.22] text-white/85">
     “The difference between <span class="text-white">validation</span> and
-    <span class="text-yellow-300">parsing</span><br>
+    <span class="text-white underline decoration-[#ff1a31] decoration-4 underline-offset-6">parsing</span><br>
     lies almost entirely in how information<br>
     is preserved.”
   </div>
 </div>
 
 <div class="absolute bottom-16 left-16 z-10 flex items-end gap-5">
-  <div class="h-12 w-12 rounded-full border border-yellow-300/60 bg-yellow-300/10 text-center text-2xl font-black leading-[48px] text-yellow-300">AK</div>
+  <div class="h-12 w-12 rounded-full border border-yellow-300/60 bg-yellow-300/10 text-center text-2xl font-black leading-[48px] text-white">AK</div>
   <div>
     <div class="text-lg font-bold text-white">Alexis King</div>
     <div class="mt-1 text-sm text-white/55"><em>Parse, don’t validate</em> · November 5, 2019</div>
@@ -940,7 +1057,7 @@ layout: two-cols-header
 - Operational failures
 - Required capabilities
 
-<div class="col-span-2 mt-8 text-center text-3xl text-cyan-200">
+<div class="absolute bottom-20 left-20 right-20 border-t border-yellow-300/55 pt-4 text-center text-2xl font-semibold text-cyan-200">
   Types protect the business process.
 </div>
 
@@ -990,26 +1107,30 @@ layout: default
 
 # Some processes must outlive the request
 
-<div class="mt-12 grid grid-cols-4 gap-4 text-center">
-  <div class="rounded-xl border border-cyan-300/50 p-6">
-    Durable waits
+<div class="mt-13 grid grid-cols-4 border-y border-white/20 py-8 text-center">
+  <div class="px-5">
+    <div class="font-mono text-sm font-black text-yellow-300">01</div>
+    <div class="mt-4 text-2xl font-semibold">Durable<br>waits</div>
   </div>
-  <div class="rounded-xl border border-cyan-300/50 p-6">
-    Webhook resumes
+  <div class="border-l border-white/20 px-5">
+    <div class="font-mono text-sm font-black text-yellow-300">02</div>
+    <div class="mt-4 text-2xl font-semibold">Webhook<br>resumes</div>
   </div>
-  <div class="rounded-xl border border-cyan-300/50 p-6">
-    Retries
+  <div class="border-l border-white/20 px-5">
+    <div class="font-mono text-sm font-black text-yellow-300">03</div>
+    <div class="mt-4 text-2xl font-semibold">Retries</div>
   </div>
-  <div class="rounded-xl border border-cyan-300/50 p-6">
-    Idempotency
+  <div class="border-l border-white/20 px-5">
+    <div class="font-mono text-sm font-black text-yellow-300">04</div>
+    <div class="mt-4 text-2xl font-semibold">Idempotency</div>
   </div>
 </div>
 
-<div v-click class="mt-12 text-center text-2xl">
+<div v-click class="mt-11 text-center text-2xl">
   The workflow engine preserves execution.
 </div>
 
-<div v-click class="mt-5 text-center text-2xl text-amber-300">
+<div v-click class="mt-4 text-center text-2xl font-semibold text-yellow-300">
   The business model makes repetition safe.
 </div>
 
@@ -1072,12 +1193,14 @@ layout: two-cols-header
 
 ## Run the process
 
-1. Submit a registration
-2. Observe the approval wait
-3. Approve as the reviewer
-4. Observe provisioning
-5. Resume through invitation acceptance
-6. Inspect the final event log
+<ol class="!mt-5 !list-none space-y-3 !pl-0 text-[25px] leading-tight">
+  <li class="!m-0 flex gap-4"><span class="w-8 shrink-0 font-mono text-yellow-300">01</span><span>Submit a registration</span></li>
+  <li class="!m-0 flex gap-4"><span class="w-8 shrink-0 font-mono text-yellow-300">02</span><span>Observe the approval wait</span></li>
+  <li class="!m-0 flex gap-4"><span class="w-8 shrink-0 font-mono text-yellow-300">03</span><span>Approve as the reviewer</span></li>
+  <li class="!m-0 flex gap-4"><span class="w-8 shrink-0 font-mono text-yellow-300">04</span><span>Observe provisioning</span></li>
+  <li class="!m-0 flex gap-4"><span class="w-8 shrink-0 font-mono text-yellow-300">05</span><span>Resume through invitation acceptance</span></li>
+  <li class="!m-0 flex gap-4"><span class="w-8 shrink-0 font-mono text-yellow-300">06</span><span>Inspect the final event log</span></li>
+</ol>
 
 ::right::
 
@@ -1094,7 +1217,7 @@ apps/api/lib/registration/
   runtime.ts
 ```
 
-<div class="mt-5 text-sm opacity-65">
+<div class="mt-4 border-l-4 border-yellow-300 pl-4 text-base text-white/65">
   Finish with one retry or idempotency test—not a live provider failure.
 </div>
 
