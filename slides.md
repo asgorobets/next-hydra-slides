@@ -1111,17 +1111,17 @@ class: domain-distribution-slide
   <div>
     <span>WEBSITE</span>
     <strong>Customer</strong>
-    <code>addToCart()</code>
+    <code class="text-blue-200">addToCart()</code>
   </div>
   <div>
     <span>BACK OFFICE</span>
     <strong>Associate</strong>
-    <code>addToCart()</code>
+    <code class="text-blue-200">addToCart()</code>
   </div>
   <div>
     <span>MOBILE API</span>
     <strong>Mobile customer</strong>
-    <code>addToCart()</code>
+    <code class="text-blue-200">addToCart()</code>
   </div>
 </div>
 
@@ -1212,6 +1212,12 @@ Graph as the configured relationships between tasks.
 -->
 
 ---
+layout: statement
+---
+
+# Demo
+
+---
 layout: image
 image: assets/durable-workflow.png
 backgroundSize: contain
@@ -1277,52 +1283,6 @@ remain safe through domain idempotency.
 -->
 
 ---
-layout: two-cols-header
-title: Demo II — A process that outlives the request
----
-
-# Fail it. Resume it. Inspect it.
-
-::left::
-
-## Run the process
-
-<ol class="!mt-5 !list-none space-y-3 !pl-0 text-[23px] leading-tight">
-  <li class="!m-0 flex gap-4"><span class="w-8 shrink-0 font-mono text-blue-700">01</span><span>Submit a registration</span></li>
-  <li class="!m-0 flex gap-4"><span class="w-8 shrink-0 font-mono text-blue-700">02</span><span>Observe the approval wait</span></li>
-  <li class="!m-0 flex gap-4"><span class="w-8 shrink-0 font-mono text-blue-700">03</span><span>Approve as the reviewer</span></li>
-  <li class="!m-0 flex gap-4"><span class="w-8 shrink-0 font-mono text-blue-700">04</span><span>Interrupt a provider step</span></li>
-  <li class="!m-0 flex gap-4"><span class="w-8 shrink-0 font-mono text-blue-700">05</span><span>Retry and resume safely</span></li>
-  <li class="!m-0 flex gap-4"><span class="w-8 shrink-0 font-mono text-blue-700">06</span><span>Inspect the final state</span></li>
-</ol>
-
-::right::
-
-## Inspect the architecture
-
-```text
-packages/registration/programs/
-  registration-onboarding.ts
-
-apps/api/workflows/
-  register-company.ts
-
-apps/api/lib/registration/
-  runtime.ts
-```
-
-<div class="mt-4 border-l-4 border-blue-600 pl-4 text-base text-slate-600">
-  Business failure: branch · provider failure: retry · partial completion: resume · repeated execution: idempotent
-</div>
-
-<!--
-Keep a recording of the complete workflow as fallback.
-
-The demo closes the guardrail sequence: business intent remains visible and
-recoverable across systems, time, and failure.
--->
-
----
 layout: default
 title: "Orchestrate answers: can we execute consistently across the ecosystem?"
 class: dark-canvas
@@ -1330,7 +1290,7 @@ class: dark-canvas
 
 <div class="text-sm font-black tracking-[0.3em] text-cyan-200">ORCHESTRATE</div>
 
-# Central decisions become reusable.<br>Local experiences remain adaptable.
+# Centralize product decisions.<br>Adapt local experiences.
 
 <div class="mt-10 grid grid-cols-5 gap-3 text-center text-sm font-black">
   <div class="rounded-xl border border-white/25 bg-white/5 p-3">Web</div>
@@ -1367,6 +1327,19 @@ experience to become identical.
 ---
 layout: image
 image: assets/organized-composable.png
+backgroundSize: contain
+title: Next-Hydra
+---
+
+<!--
+Next-Hydra supplies a reusable foundation: shared domain capabilities, explicit
+provider boundaries, consistent contracts and outcomes, production workflows,
+central policies with local flexibility, and one development model.
+-->
+
+---
+layout: image
+image: assets/next-hydra-architecture.png
 backgroundSize: contain
 title: Next-Hydra
 ---
