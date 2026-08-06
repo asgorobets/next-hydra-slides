@@ -1,8 +1,8 @@
 <script setup>
 const darkLayouts = new Set(["intro", "cover", "section", "statement", "end"])
 const imageLayouts = new Set(["image", "image-left", "image-right", "full"])
-const customImageSlides = new Set([11, 12, 22, 23, 24, 26])
-const darkSlides = new Set([22, 23, 24, 26, 31])
+const customImageSlides = new Set([19, 25, 35, 40])
+const darkSlides = new Set([17, 18, 19, 29, 42])
 </script>
 
 <template>
