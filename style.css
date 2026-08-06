@@ -19,6 +19,19 @@
   --deck-code: #f6f8ff;
 }
 
+/* Slidev keeps the app shell in dark mode even when the active slide uses our
+   white canvas. Keep inline code and Twoslash surfaces aligned with the slide. */
+html.dark:root {
+  --slidev-code-background: #edf0ff;
+  --slidev-code-foreground: #2440f0;
+  --twoslash-popup-bg: #f6f8ff;
+  --twoslash-popup-color: #020043;
+  --twoslash-docs-color: #555577;
+  --twoslash-border-color: rgba(36, 64, 240, 0.35);
+  --twoslash-highlighted-bg: rgba(36, 64, 240, 0.12);
+  --twoslash-highlighted-border: rgba(36, 64, 240, 0.38);
+}
+
 .slidev-layout {
   position: relative;
   color: var(--deck-ink);
@@ -27,6 +40,29 @@
   font-family: "Raleway", "Avenir Next", Arial, sans-serif;
   font-size: 25px;
   line-height: 1.38;
+}
+
+.slidev-layout.two-cols-header.code-comparison-layout {
+  column-gap: 56px;
+}
+
+.slidev-layout.two-cols-header.code-comparison-layout > .col-left,
+.slidev-layout.two-cols-header.code-comparison-layout > .col-right {
+  min-width: 0;
+}
+
+.slidev-layout.two-cols-header.code-comparison-layout > .col-right {
+  position: relative;
+}
+
+.slidev-layout.two-cols-header.code-comparison-layout > .col-right::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -28px;
+  width: 1px;
+  background: rgba(36, 64, 240, 0.22);
 }
 
 .slidev-layout::before {
@@ -188,6 +224,7 @@
 
 .slidev-layout .slidev-code-highlighted {
   opacity: 1 !important;
+  background-color: rgba(36, 64, 240, 0.12) !important;
 }
 
 .slidev-vclick-target {
@@ -229,16 +266,6 @@
 
 .parse-intent-slide h1 {
   margin-bottom: 0.72rem;
-}
-
-.parse-intent-slide .col-left {
-  min-width: 0;
-  padding-right: 20px;
-}
-
-.parse-intent-slide .col-right {
-  min-width: 0;
-  padding-left: 20px;
 }
 
 .parse-intent-slide pre {
@@ -2123,18 +2150,6 @@
   line-height: 1.3;
 }
 
-.provider-boundary-slide .col-left,
-.dependency-injection-slide .col-left {
-  min-width: 0;
-  padding-right: 21px;
-}
-
-.provider-boundary-slide .col-right,
-.dependency-injection-slide .col-right {
-  min-width: 0;
-  padding-left: 21px;
-}
-
 .provider-boundary-slide pre,
 .dependency-injection-slide pre {
   margin-top: 0.5rem;
@@ -2160,7 +2175,11 @@
 }
 
 .provider-boundary-caption code {
+  color: var(--jakala-blue) !important;
+  background: rgba(36, 64, 240, 0.1) !important;
+  border-color: rgba(36, 64, 240, 0.24) !important;
   font-size: 0.86em;
+  font-weight: 800;
 }
 
 /* Effect reveal: the type is the visual, with A/E/R explained as plain text

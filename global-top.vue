@@ -1,4 +1,7 @@
 <script setup>
+import markOnDark from "./assets/jakala-mark-on-dark.png"
+import markOnLight from "./assets/jakala-mark-on-light.png"
+
 const darkLayouts = new Set(["intro", "cover", "section", "statement", "end"])
 const imageLayouts = new Set(["image", "image-left", "image-right", "full"])
 const darkSlides = new Set([17, 18, 19, 29, 42])
@@ -12,8 +15,8 @@ const darkSlides = new Set([17, 18, 19, 29, 42])
   >
     <img
       :src="darkLayouts.has($nav.currentLayout) || darkSlides.has($nav.currentPage)
-        ? '/assets/jakala-mark-on-dark.png'
-        : '/assets/jakala-mark-on-light.png'"
+        ? markOnDark
+        : markOnLight"
       alt="JAKALA"
     >
   </div>

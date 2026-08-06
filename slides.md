@@ -64,7 +64,13 @@ layout: intro
 
 ### Socials
 X: <a href="https://x.com/asgorobets">@asgorobets</a>
-Github: <a href="https://github.com/asgorobets/">asgorobets</a>
+Github: <a href="https://github.com/asgorobets/">asgorobets</a><br />
+
+Slides: https://go.asgorobets.com/hydra
+
+<div class="w-[300px] absolute right-20 top-50">
+  <img src="/assets/slides-qr.png">
+</div>
 
 ---
 layout: statement
@@ -868,6 +874,7 @@ part of the return type so every caller must decide how the user recovers.
 layout: two-cols-header
 title: Translate providers into the domain
 class: smaller-code provider-boundary-slide
+layoutClass: code-comparison-layout
 ---
 
 # Keep provider details at the edge.
@@ -961,6 +968,7 @@ tests need CommerceTools fixtures or knowledge of its response fields.
 layout: two-cols-header
 title: Dependency injection makes the boundary testable
 class: smaller-code dependency-injection-slide
+layoutClass: code-comparison-layout
 ---
 
 # Pass the capability in.
@@ -1237,7 +1245,7 @@ title: The workflow preserves business intent
 class: workflow-code-slide
 ---
 
-# The workflow is the company registration process.
+# Workflow SDK is another bet we made
 
 <div class="workflow-beats">
   <span>Notify</span><i>→</i><span>Wait</span><i>→</i><span>Decide</span><i>→</i><span>Provision</span><i>→</i><span>Wait</span><i>→</i><span>Link</span>
