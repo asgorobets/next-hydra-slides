@@ -16,7 +16,7 @@
   --deck-accent: #2440f0;
   --deck-accent-2: #3b82ff;
   --deck-text-accent: #2440f0;
-  --deck-code: #020043;
+  --deck-code: #f6f8ff;
 }
 
 .slidev-layout {
@@ -172,10 +172,10 @@
 .slidev-layout pre {
   margin-top: 1.1rem;
   margin-bottom: 1rem;
-  border: 1px solid rgba(36, 64, 240, 0.44);
+  border: 1px solid rgba(36, 64, 240, 0.28);
   border-radius: 12px;
   background: var(--deck-code) !important;
-  box-shadow: none;
+  box-shadow: 0 12px 30px rgba(2, 0, 67, 0.08);
 }
 
 .slidev-layout .line {
@@ -220,6 +220,38 @@
 
 .smaller-code .line {
   line-height: 11.8px !important;
+}
+
+.slidev-layout.parse-intent-slide {
+  padding-top: 52px;
+  padding-bottom: 46px;
+}
+
+.parse-intent-slide h1 {
+  margin-bottom: 0.72rem;
+}
+
+.parse-intent-slide .col-left {
+  min-width: 0;
+  padding-right: 20px;
+}
+
+.parse-intent-slide .col-right {
+  min-width: 0;
+  padding-left: 20px;
+}
+
+.parse-intent-slide pre {
+  margin-top: 0.55rem;
+  margin-bottom: 0.6rem;
+}
+
+.parse-intent-slide .parse-intent-caption {
+  margin-top: 0.35rem;
+  color: var(--deck-muted);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
 }
 
 .tiny-code pre {
@@ -2066,6 +2098,298 @@
 .typed-outcome-caption span {
   margin: 0 0.55rem;
   color: var(--jakala-red);
+}
+
+/* Provider boundary story: keep the two translation tracks readable while
+   leaving enough whitespace for the distinction to land. */
+.slidev-layout.provider-boundary-slide,
+.slidev-layout.dependency-injection-slide {
+  padding-top: 46px;
+  padding-bottom: 46px;
+}
+
+.provider-boundary-slide h1,
+.dependency-injection-slide h1 {
+  margin-bottom: 0.25rem;
+  font-size: 2.3rem;
+}
+
+.provider-boundary-slide .provider-boundary-lede,
+.dependency-injection-slide .dependency-injection-lede {
+  margin: 0 0 0.75rem;
+  color: var(--deck-muted);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.provider-boundary-slide .col-left,
+.dependency-injection-slide .col-left {
+  min-width: 0;
+  padding-right: 21px;
+}
+
+.provider-boundary-slide .col-right,
+.dependency-injection-slide .col-right {
+  min-width: 0;
+  padding-left: 21px;
+}
+
+.provider-boundary-slide pre,
+.dependency-injection-slide pre {
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+  font-size: 10.3px !important;
+  line-height: 12.2px !important;
+}
+
+.provider-boundary-slide pre code,
+.provider-boundary-slide .line,
+.dependency-injection-slide pre code,
+.dependency-injection-slide .line {
+  line-height: 12.2px !important;
+}
+
+.provider-boundary-caption,
+.dependency-injection-caption {
+  margin: 0.25rem 0 0;
+  color: var(--deck-muted);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.provider-boundary-caption code {
+  font-size: 0.86em;
+}
+
+/* Effect reveal: the type is the visual, with A/E/R explained as plain text
+   rather than three more cards. */
+.slidev-layout.effect-bet-slide {
+  padding-top: 54px;
+  padding-bottom: 50px;
+}
+
+.effect-bet-slide h1 {
+  margin: 0.35rem 0 0;
+  font-size: 2.75rem;
+}
+
+.effect-bet-kicker {
+  color: #a9bdff;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.3em;
+}
+
+.effect-signature {
+  margin-top: 1.35rem;
+  color: #ffffff;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 58px;
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  line-height: 1;
+}
+
+.effect-signature span {
+  color: #8eabff;
+}
+
+.effect-type-legend {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 34px;
+  max-width: 850px;
+  margin-top: 1.7rem;
+}
+
+.effect-type-legend > div {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding-top: 11px;
+  border-top: 2px solid rgba(142, 171, 255, 0.48);
+}
+
+.effect-type-legend strong {
+  color: #8eabff;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 24px;
+}
+
+.effect-type-legend span {
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.effect-bet-slide .effect-bet-summary {
+  max-width: 900px;
+  margin-top: 1.55rem;
+  color: #d9ddff;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+/* Domain distribution transition: three delivery surfaces converge on one
+   guarded product capability without turning the slide into an org chart. */
+.slidev-layout.domain-distribution-slide {
+  padding-top: 48px;
+  padding-bottom: 48px;
+}
+
+.domain-distribution-slide h1 {
+  margin: 0.28rem 0 0;
+  font-size: 2.65rem;
+}
+
+.domain-distribution-kicker,
+.turborepo-graph-kicker {
+  color: var(--deck-accent);
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.28em;
+}
+
+.domain-distribution-slide .domain-distribution-lede,
+.turborepo-graph-slide .turborepo-graph-lede {
+  max-width: 900px;
+  margin: 0.45rem 0 0;
+  color: var(--deck-muted);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.domain-consumers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 54px;
+  margin-top: 2rem;
+}
+
+.domain-consumers > div {
+  display: grid;
+  justify-items: center;
+  padding-bottom: 12px;
+  border-bottom: 2px solid rgba(36, 64, 240, 0.25);
+  text-align: center;
+}
+
+.domain-consumers span {
+  color: var(--deck-accent);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+}
+
+.domain-consumers strong {
+  margin-top: 5px;
+  color: var(--deck-ink);
+  font-size: 19px;
+}
+
+.domain-consumers code {
+  margin-top: 7px;
+  color: var(--deck-muted);
+  background: transparent;
+  border: 0;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.domain-consumer-arrows {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 54px;
+  margin: 5px 0 7px;
+  color: var(--deck-accent);
+  font-size: 25px;
+  font-weight: 900;
+  text-align: center;
+}
+
+.shared-domain-core {
+  display: grid;
+  justify-items: center;
+  width: 520px;
+  margin: 0 auto;
+  padding: 13px 22px;
+  border: 1px solid rgba(36, 64, 240, 0.25);
+  border-radius: 14px;
+  background: #f5f7ff;
+  box-shadow: 0 12px 30px rgba(2, 0, 67, 0.06);
+}
+
+.shared-domain-core strong {
+  color: var(--deck-ink);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 18px;
+}
+
+.shared-domain-core span {
+  margin-top: 4px;
+  color: var(--deck-muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.domain-distribution-question {
+  margin-top: 1.15rem;
+  color: var(--deck-accent);
+  font-size: 20px;
+  font-weight: 850;
+  text-align: center;
+}
+
+/* Minimal Turborepo handoff: let the official graph carry the tooling story
+   while the detailed affected/caching explanation stays in presenter notes. */
+.slidev-layout.turborepo-graph-slide {
+  padding-top: 44px;
+  padding-bottom: 44px;
+}
+
+.turborepo-graph-slide h1 {
+  margin: 0.28rem 0 0;
+  font-size: 2.45rem;
+}
+
+.turborepo-graph-artwork {
+  height: 318px;
+  margin-top: 0.75rem;
+  overflow: hidden;
+  border-radius: 15px;
+  background: #020043;
+  box-shadow: 0 18px 42px rgba(2, 0, 67, 0.15);
+}
+
+.turborepo-graph-artwork img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.turborepo-graph-caption {
+  margin-top: 0.65rem;
+  color: var(--deck-ink);
+  font-size: 17px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.turborepo-graph-source {
+  position: absolute;
+  bottom: 40px;
+  left: 64px;
+  color: var(--deck-muted) !important;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
 }
 
 /* Production workflow slice: keep all durable boundaries visible without

@@ -564,11 +564,238 @@ those choices working together.
 -->
 
 ---
+layout: image
+image: assets/organized-composable.png
+backgroundSize: contain
+title: The North Star
+---
+
+<!--
+We start with the North Star, the guide, the idea, we want to build a digital experience that spans multiple providers, model the domain and the business rule of our product, introduce a way of working that will make our teams productive (guardrails) and be deliberate about provider boundaries
+
+Infra providers: Email, Analytics, Observability, i18n, Payment may span all domains
+Capabilities that enable product features are deliberately packed into a domain and business process modules, cms, commerce, authentication.
+Translation layers between them.
+-->
+
+
+---
+layout: default
+title: The experience layer
+---
+
+# Starting with the "experience layer"
+
+<div class="mt-10 grid grid-cols-3 gap-5">
+  <div class="rounded-2xl border border-violet-200 bg-violet-50 p-6">
+    <div class="text-sm font-black tracking-[0.2em] text-violet-700">Rendering</div>
+    <div class="mt-4 text-2xl font-bold">What will push pixels to the screen</div>
+  </div>
+  <div v-click class="rounded-2xl border border-blue-200 bg-blue-50 p-6">
+    <div class="text-sm font-black tracking-[0.2em] text-blue-700">Integration</div>
+    <div class="mt-4 text-2xl font-bold">How to pull in data sources?</div>
+  </div>
+  <div v-click class="rounded-2xl border border-emerald-200 bg-emerald-50 p-6">
+    <div class="text-sm font-black tracking-[0.2em] text-emerald-700">Composition</div>
+    <div class="mt-4 text-2xl font-bold">How to not make a mess</div>
+  </div>
+</div>  
+
+<!--
+Each of the problems we show a solution in the demo
+
+Rendering - we pick React as end to end programming model with great way to interleave server and client work, I will show streaming and suspense, Next.js with caching and ISR / PPR / Cache Components
+
+Integration - picking the language to speak with your backend, we introduce GraphQL with gql.tada for end to end type-safety. Did I meantion I like Typescript?
+
+Composition - show how collocating queries with components helps package our feature for future reuse or for safe modification.
+
+We can also show here how we introduce a Design System package that helps with composition across experiences
+-->
+
+
+---
 layout: section
-title: The guardrails we chose to put back
+title: Experience layer demo
 ---
 
 # Demo.
+
+
+---
+layout: default
+title: The domain core
+---
+
+# Design your domain model
+
+<div class="mt-10 grid grid-cols-3 gap-5">
+  <div class="rounded-2xl border border-violet-200 bg-violet-50 p-6">
+    <div class="text-sm font-black tracking-[0.2em] text-violet-700">Models and schemas</div>
+    <div class="mt-4 text-2xl font-bold">Parse inputs with schemas</div>
+  </div>
+  <div v-click class="rounded-2xl border border-blue-200 bg-blue-50 p-6">
+    <div class="text-sm font-black tracking-[0.2em] text-blue-700">Typed errors</div>
+    <div class="mt-4 text-2xl font-bold">Define possible outcomes including errors</div>
+  </div>
+  <div v-click class="rounded-2xl border border-emerald-200 bg-emerald-50 p-6">
+    <div class="text-sm font-black tracking-[0.2em] text-emerald-700">Adapters</div>
+    <div class="mt-4 text-2xl font-bold">Keep provider models outside your domain</div>
+  </div>
+</div>
+
+---
+layout: two-cols-header
+title: Parse intent and derive authority
+class: smaller-code parse-intent-slide
+---
+
+# Parse the intent. Derive the authority.
+
+::left::
+
+<div class="text-sm font-black tracking-[0.2em] text-violet-700">1. Define your model constraints</div>
+
+```ts {1-4|6-9}
+const Quantity = z.number()
+  .int({ message: "Quantity must be a whole number" })
+  .min(1, { message: "Quantity must be at least 1" })
+  .max(20, { message: "Quantity cannot exceed 20" })
+
+const AddToCartInput = z.object({
+  sku: z.string().min(1),
+  quantity: Quantity,
+})
+```
+
+<p class="parse-intent-caption">
+  The customer chooses the SKU and a bounded quantity.
+</p>
+
+::right::
+
+<div class="text-sm font-black tracking-[0.2em] text-blue-700">2. Parse, don't trust</div>
+
+```ts {1-6|8-10|12-16}
+export async function addToCart(raw: unknown) {
+  const parsed = AddToCartInput.safeParse(raw)
+
+  if (!parsed.success) {
+    return { status: "invalid", issues: parsed.error.issues }
+  }
+
+  const input = parsed.data
+  const session = await getCurrentSession()
+  const product = await catalog.getSellableVariant(input.sku)
+
+  return cart.addLineItem(session.cartId, {
+    sku: product.sku,
+    quantity: input.quantity,
+  })
+}
+```
+
+<p class="parse-intent-caption">
+  The server derives cart, customer, price, currency, and availability.
+</p>
+
+<!--
+Zod and async/await are deliberate here. This example is hypothetical, and the
+lesson is the trust boundary rather than Effect's execution model. The same
+design applies when the production implementation uses Effect Schema.
+
+An add-to-cart button looks harmless, but the action behind it is a public
+mutation boundary. The caller can skip our UI and submit quantity 50,000, a
+different cart ID, or a made-up unit price.
+
+The schema parses unknown input into the smallest command the customer is
+allowed to express: which SKU and how many. Everything authoritative comes
+from trusted context or a provider lookup: cart ownership from the session,
+product and canonical pricing from the catalog, and availability from commerce.
+
+Parsing proves that something has the shape of a CartId or SKU. It does not
+prove ownership or authorization. Those remain explicit domain checks.
+
+This also sets up the next slides: malformed input, ProductUnavailable, and
+CommerceUnavailable are different outcomes with different recovery paths.
+-->
+
+---
+layout: statement
+title: Happy path blindness
+---
+
+<div class="text-sm font-black tracking-[0.3em] text-cyan-200">HAPPY PATH BLINDNESS</div>
+
+# The input is valid.
+
+<div v-click class="mt-10 text-[42px] font-black leading-tight text-amber-300">
+  What happens when the product is not available in this market?
+</div>
+
+<!--
+Parsing closes one failure path: malformed input. It does not guarantee that
+the business operation can succeed.
+
+The SKU can be structurally valid and exist globally while still being outside
+the current market's assortment. That is not another schema error, and it
+should not collapse into a generic 500. It is an expected domain outcome the
+application must model and help the customer recover from.
+-->
+
+---
+layout: default
+title: Promise rejection erases the reason
+class: typed-outcome-slide
+---
+
+# A rejected Promise erases the reason.
+
+```ts {1-4|5-8|10-14} twoslash
+// @strict: true
+type Product = { readonly id: string }
+declare const commerce: {
+  readonly products: {
+    readonly get: (input: { sku: string; market: string }) => Promise<Product>
+  }
+}
+declare const sku: string
+declare const market: string
+// ---cut---
+async function getSellableProduct(sku: string, market: string) {
+  try {
+    const product = await commerce.products.get({ sku, market })
+    return product
+  } catch (error) {
+    return undefined
+  }
+}
+
+const product = await getSellableProduct(sku, market)
+
+if (!product) {
+  alert("Something went wrong")
+}
+```
+
+<div class="typed-outcome-caption">
+  Not sold here? <span>·</span> Timeout? <span>·</span> Provider rejected? <span>·</span> The UI cannot tell.
+</div>
+
+<!--
+The provider call returns a typed value when it resolves, but TypeScript does
+not describe what a Promise may reject with. Under strict catch-variable rules,
+error is unknown; hover it to show the audience. The provider could reject with
+an Error, an SDK response, a string, or something else entirely.
+
+Returning undefined throws that context away and collapses distinct outcomes:
+the product is not sold in this market, the request timed out, authentication
+failed, or the provider returned an unexpected response. The UI cannot choose
+a useful recovery path, so the only safe message left is "Something went wrong."
+
+The next slide shows the information an error needs before the application can
+explain what happened and help the customer recover.
+-->
 
 ---
 layout: full
@@ -586,145 +813,402 @@ say what happened, preserve what succeeded, and offer a recovery path.
 
 ---
 layout: default
-title: Helpful errors start as typed outcomes
+title: Errors become part of the contract
 class: typed-outcome-slide
 ---
 
-# Design every outcome.
+# Model every outcome.
 
-```tsx {1-7|9-18}
-export type RegistrationFormResult =
-  | { readonly status: "submitted"; readonly registrationId: string }
-  | InvalidFormActionResult<
-      RegistrationFormFieldPath,
-      RegistrationFormFieldErrorCode,
-      RegistrationFormValidationErrorCode
-    >
+```ts {1-5|7-14|15-19} twoslash
+// @strict: true
+// @errors: 1360
+// ---cut---
+type AddToCartResult =
+  | { status: "added"; cartId: string }
+  | { status: "cart-expired" }
+  | { status: "unauthorized" }
+  | { status: "product-unavailable"; market: string }
 
-const result = await submit(values)
-
-switch (result.status) {
-  case "submitted":
-    return
-  case "invalid":
-    setReactHookFormActionErrors(form, result, actionErrorMessages)
-    return
-  default:
-    result satisfies never
-}
-```
-
-<div class="typed-outcome-caption">
-  Closed outcome <span>→</span> exhaustive handling <span>→</span> useful recovery
-</div>
-
-<!--
-This is the actual Registration form contract and exhaustive UI handling.
-
-A production contract defines what can happen, not only what success looks
-like. Adding another result state forces the UI to decide how customers recover.
--->
-
----
-layout: two-cols-header
-title: Turborepo distributes the model coherently
-class: tiny-code
----
-
-# The monorepo is the distribution system.
-
-::left::
-
-## Product surface
-
-```text
-apps/
-  web
-  api
-  email
-  storybook
-  docs
-
-packages/
-  registration
-  commerce
-  cms
-  design-system
-  observability
-  testing
-```
-
-::right::
-
-## Feedback graph
-
-```json
-{
-  "tasks": {
-    "build": {
-      "dependsOn": [
-        "^build",
-        "typecheck",
-        "test"
-      ],
-      "outputs": [".next/**"]
-    },
-    "typecheck": {
-      "dependsOn": ["^typecheck"]
-    },
-    "test": {
-      "dependsOn": ["^test"]
-    }
+function messageFor(result: AddToCartResult): string {
+  switch (result.status) {
+    case "added":
+      return "Added to cart"
+    case "cart-expired":
+      return "Your cart expired. Start a new cart."
+    case "unauthorized":
+      return "Please sign in again."
+    default:
+      result satisfies never
+      return "Something went wrong"
   }
 }
 ```
 
-<!--
-The product language serves several applications. Apps are the things we ship.
-Packages carry shared capabilities, contracts, policies, provider adapters, and
-tests.
+<div class="typed-outcome-caption">
+  Closed union <span>→</span> forgotten branch <span>→</span> TypeScript names it
+</div>
 
-Turbo executes the dependency graph already expressed by the architecture.
+<!--
+This is plain TypeScript: errors as values do not belong to any one library.
+The add-to-cart operation can return success, an expired cart caused by stale
+session state, an unauthorized result after logout, or a product that is not
+sold in the current market.
+
+The switch deliberately forgets product-unavailable. In the default branch,
+hover result to show the remaining narrowed type. The `satisfies never` line
+turns that forgotten outcome into a compiler error. Once we add the missing
+case, result narrows to never and the error disappears.
+
+Effect expresses the same contract as a typed error channel and gives us tools
+such as catchTag and match, but the principle is broader: make expected failures
+part of the return type so every caller must decide how the user recovers.
+-->
+
+---
+layout: two-cols-header
+title: Translate providers into the domain
+class: smaller-code provider-boundary-slide
+---
+
+# Keep provider details at the edge.
+
+<p class="provider-boundary-lede">
+  Not because we plan to switch. Because the product needs its own language.
+</p>
+
+::left::
+
+<div class="text-sm font-black tracking-[0.2em] text-violet-700">PROVIDER OUTPUT → DOMAIN OUTPUT</div>
+
+```ts {1-8|10-14|16-23}
+type CtCart = {
+  id: string
+  lineItems: CtLineItem[]
+  totalPrice: {
+    centAmount: number
+    currencyCode: string
+  }
+}
+
+type Cart = {
+  id: CartId
+  lines: readonly CartLine[]
+  total: Money
+}
+
+function toCart(source: CtCart): Cart {
+  return {
+    id: CartId.parse(source.id),
+    lines: source.lineItems.map(toCartLine),
+    total: toMoney(source.totalPrice),
+  }
+}
+```
+
+<p class="provider-boundary-caption">
+  <code>toCart</code> is a projection. Provider fields stop here.
+</p>
+
+::right::
+
+<div class="text-sm font-black tracking-[0.2em] text-blue-700">PROVIDER OUTCOME → DOMAIN OUTCOME</div>
+
+```ts {1-3|5-11|13-16}
+type ProductLookupError =
+  | { _tag: "ProductUnavailable"; market: Market }
+  | { _tag: "CommerceUnavailable"; cause: unknown }
+
+function toProductLookupError(
+  error: unknown,
+  market: Market,
+): ProductLookupError {
+  if (isCtNotFound(error)) {
+    return { _tag: "ProductUnavailable", market }
+  }
+
+  return {
+    _tag: "CommerceUnavailable",
+    cause: error,
+  }
+}
+```
+
+<p class="provider-boundary-caption">
+  HTTP status codes stop here too. The domain receives meaning.
+</p>
+
+<!--
+Provider independence is not a prediction that we will replace CommerceTools.
+It is a clarity mechanism. When provider fields leak into the core, every
+business rule and every test has to understand the provider's vocabulary.
+
+The boundary translates both tracks. `toCart` projects a CommerceTools-shaped
+cart into the product's Cart. This is also the right seam for rules such as
+parsing centAmount into a branded domain value so cents cannot be confused
+with dollars.
+
+The error adapter performs contextual translation. A 404 from this product
+lookup means ProductUnavailable in this market. Another endpoint may assign a
+different meaning to 404, so HTTP codes should not escape as universal domain
+rules. Unexpected failures become CommerceUnavailable while retaining the
+unknown cause for diagnostics.
+
+Domain tests now construct Cart and ProductLookupError directly. Only adapter
+tests need CommerceTools fixtures or knowledge of its response fields.
+-->
+
+---
+layout: two-cols-header
+title: Dependency injection makes the boundary testable
+class: smaller-code dependency-injection-slide
+---
+
+# Pass the capability in.
+
+<p class="dependency-injection-lede">
+  The seam creates testability. A container can assemble it later.
+</p>
+
+::left::
+
+<div class="text-sm font-black tracking-[0.2em] text-violet-700">CONSTRUCTOR INJECTION</div>
+
+```ts
+interface Commerce {
+  addLineItem(
+    input: AddToCartInput,
+  ): Promise<AddToCartResult>
+}
+
+class AddToCart {
+  constructor(
+    private readonly commerce: Commerce,
+  ) {}
+
+  execute(input: AddToCartInput) {
+    return this.commerce.addLineItem(input)
+  }
+}
+
+const subject = new AddToCart(fakeCommerce)
+const result = await subject.execute(input)
+```
+
+<p class="dependency-injection-caption">
+  A unit test passes a tiny fake with domain-shaped data.
+</p>
+
+::right::
+
+<div class="text-sm font-black tracking-[0.2em] text-blue-700">CONTAINER WIRING · TSYRINGE</div>
+
+```ts
+import {
+  container,
+  inject,
+  injectable,
+} from "tsyringe"
+
+const COMMERCE = Symbol("Commerce")
+
+@injectable()
+class AddToCart {
+  constructor(
+    @inject(COMMERCE)
+    private readonly commerce: Commerce,
+  ) {}
+}
+
+container.register<Commerce>(COMMERCE, {
+  useClass: CommercetoolsCommerce,
+})
+
+const addToCart = container.resolve(AddToCart)
+```
+
+<p class="dependency-injection-caption">
+  Production wiring stays outside the workflow.
+</p>
+
+<!--
+The useful idea is ordinary dependency injection: AddToCart receives the
+capability it needs instead of importing or constructing a CommerceTools
+client. Some people call this poor man's DI, but the constructor argument is
+the important architectural seam.
+
+The test provides fakeCommerce and works only with domain inputs and outcomes.
+It does not mock an SDK chain, reproduce provider response objects, or know
+which HTTP code means ProductUnavailable.
+
+TSyringe is one possible assembly mechanism. It chooses the production adapter
+at the composition root. The container does not create provider independence;
+the domain-shaped Commerce interface and the translation boundary do. This is
+about explicit dependencies and focused tests, not speculative provider swaps.
+-->
+
+---
+layout: statement
+title: Effect carries the three tracks
+class: effect-bet-slide
+---
+
+<div class="effect-bet-kicker">ONE OF OUR BETS</div>
+
+# Three ideas. One type.
+
+<div class="effect-signature">
+  Effect&lt;<span>A</span>, <span>E</span>, <span>R</span>&gt;
+</div>
+
+<div class="effect-type-legend">
+  <div v-click>
+    <strong>A</strong>
+    <span>success value</span>
+  </div>
+  <div v-click>
+    <strong>E</strong>
+    <span>expected failures</span>
+  </div>
+  <div v-click>
+    <strong>R</strong>
+    <span>required services</span>
+  </div>
+</div>
+
+<p v-click class="effect-bet-summary">
+  Schemas shape the values. Typed outcomes name failure. Dependency injection makes requirements explicit.
+</p>
+
+<!--
+We have arrived at one of the project's bets: Effect. Do not go deeper into the
+library on this slide. The audience already understands the three independent
+ideas, so the Effect type is now a compact way to name them together.
+
+A is the successful value, such as Cart. E is the closed set of expected
+failures, such as ProductUnavailable or CartExpired. R is the services the
+operation requires, such as Commerce.
+
+Effect does not invent schemas, errors as values, or dependency injection. Our
+bet is that carrying all three tracks in one composable type gives the project
+a coherent programming model. Then move on.
 -->
 
 ---
 layout: default
-title: One change. One feedback graph.
+title: One domain, three experiences
+class: domain-distribution-slide
 ---
 
-<div class="text-sm font-black tracking-[0.28em] text-blue-700">TURBOREPO PROOF</div>
+<div class="domain-distribution-kicker">THE DOMAIN IS DESIGNED</div>
 
-# Change a shared contract. Follow the impact.
+# One domain. Three experiences.
 
-<div class="mt-14 grid grid-cols-[auto_auto_1fr_auto_auto] items-center gap-8">
-  <div class="font-mono text-[32px] font-black text-blue-700">CHANGE</div>
-  <div class="text-4xl text-blue-300">→</div>
-  <div class="grid grid-cols-3 gap-5 text-center font-mono text-[20px] font-bold">
-    <div class="rounded-xl border border-blue-200 bg-blue-50 p-4">typecheck</div>
-    <div class="rounded-xl border border-blue-200 bg-blue-50 p-4">test</div>
-    <div class="rounded-xl border border-blue-200 bg-blue-50 p-4">build</div>
+<p class="domain-distribution-lede">
+  We built the guardrails once. Every experience should use them.
+</p>
+
+<div class="domain-consumers">
+  <div>
+    <span>WEBSITE</span>
+    <strong>Customer</strong>
+    <code>addToCart()</code>
   </div>
-  <div class="text-4xl text-blue-300">→</div>
-  <div class="font-mono text-[32px] font-black">SHIP</div>
+  <div>
+    <span>BACK OFFICE</span>
+    <strong>Associate</strong>
+    <code>addToCart()</code>
+  </div>
+  <div>
+    <span>MOBILE API</span>
+    <strong>Mobile customer</strong>
+    <code>addToCart()</code>
+  </div>
 </div>
 
-<div v-click class="mt-11 grid grid-cols-2 gap-5 font-mono text-[17px]">
-  <div class="rounded-xl border border-blue-200 bg-blue-50 p-5">
-    pnpm turbo typecheck --filter=web
-  </div>
-  <div class="rounded-xl border border-blue-200 bg-blue-50 p-5">
-    pnpm turbo build --affected
-  </div>
+<div class="domain-consumer-arrows" aria-hidden="true">
+  <span>↓</span>
+  <span>↓</span>
+  <span>↓</span>
 </div>
 
-<div v-click class="mt-8 text-center text-xl font-bold text-blue-700">
-  Atomic change. Scoped proof. Cached work.
+<div class="shared-domain-core">
+  <strong>packages/commerce</strong>
+  <span>schemas · outcomes · provider boundaries</span>
+</div>
+
+<div v-click class="domain-distribution-question">
+  How does every experience get the same guarded domain?
 </div>
 
 <!--
-Demonstrate a shared contract change and show which applications are affected.
-The important outcome is fast proof across the whole product, not a lesson in
-Turbo flags.
+Add to cart begins on the website, but the capability does not belong to the
+website. A back-office associate may need to create or update a customer's
+cart. A mobile application will call the same capability through an API.
+
+If each experience rebuilds the workflow, the guardrails immediately drift:
+different quantity rules, different unavailable-product behavior, and direct
+provider calls in whichever app shipped last.
+
+We already did the hard design work. The schema, typed outcomes, domain Cart,
+and provider translations should become a shared product capability. Each
+experience supplies its own delivery mechanism, but all three execute the same
+domain operation.
+
+That leaves a distribution question: how do we make the guarded domain easy to
+consume from every experience? Put the applications and their domain packages
+in one repository with explicit dependency edges.
+-->
+
+---
+layout: default
+title: The repository becomes a graph
+class: turborepo-graph-slide
+---
+
+<div class="turborepo-graph-kicker">MONOREPO</div>
+
+# The repository becomes a graph.
+
+<p class="turborepo-graph-lede">
+  Applications are the deployable edges. Domain packages are the shared center.
+</p>
+
+<div class="turborepo-graph-artwork">
+  <img
+    src="/assets/turborepo-package-graph.png"
+    alt="Turborepo task graph connecting application tasks through a shared package"
+  >
+</div>
+
+<div class="turborepo-graph-caption">
+  Apps consume packages. Turborepo follows the edges.
+</div>
+
+<a class="turborepo-graph-source" href="https://vercel.com/blog/finishing-turborepos-migration-from-go-to-rust">
+  Source: Vercel · Turborepo package and task graph
+</a>
+
+<!--
+The monorepo is what makes the shared domain directly accessible. The web,
+back-office, and API applications are independently deployable packages, while
+packages/commerce owns the model and workflow they consume.
+
+Turborepo is not the architecture. It reads the package graph created by those
+dependencies and combines it with the task graph in turbo.json. That gives us
+one executable feedback graph for build, typecheck, and test.
+
+Keep the tooling explanation brief and move into the demo. If useful, show
+`pnpm turbo build --affected`: Turbo compares the current branch through Git
+and selects affected packages. The same graph gives it dependency-aware task
+ordering and lets unchanged work come from cache.
+
+The demo point is not a caching lesson. Change the shared commerce contract and
+show that the repository can identify the experiences and checks touched by
+that change.
+
+Artwork source: Vercel's Turborepo migration article. Turborepo's current docs
+describe the Package Graph as workspace dependency relationships and the Task
+Graph as the configured relationships between tasks.
 -->
 
 ---
