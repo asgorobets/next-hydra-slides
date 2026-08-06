@@ -117,7 +117,7 @@ But ownership proves only that the experience exists.
 
 ---
 layout: image
-image: assets/product-iceberg.png
+image: /assets/product-iceberg.png
 backgroundSize: contain
 title: The product iceberg
 ---
@@ -308,7 +308,7 @@ layout: statement
 
 ---
 layout: image
-image: assets/composable-capabilities.png
+image: /assets/composable-capabilities.png
 backgroundSize: contain
 title: Businesses asked for greater flexibility
 ---
@@ -373,7 +373,7 @@ where does that responsibility go?
 
 ---
 layout: image
-image: assets/spagetti-composable.png
+image: /assets/spagetti-composable.png
 backgroundSize: contain
 title: The experience layer inherits the integration tax
 ---
@@ -486,7 +486,7 @@ operating model, or instruction manual.
 
 ---
 layout: image
-image: assets/composable-castle.png
+image: /assets/composable-castle.png
 backgroundSize: cover
 title: "Architect Composable"
 class: image-overlay-dark
@@ -512,7 +512,7 @@ work together.
 
 ---
 layout: image
-image: assets/place-your-bets.png
+image: /assets/place-your-bets.png
 backgroundSize: cover
 title: Where do I start?
 class: image-overlay-dark
@@ -571,7 +571,7 @@ those choices working together.
 
 ---
 layout: image
-image: assets/organized-composable.png
+image: /assets/organized-composable.png
 backgroundSize: contain
 title: The North Star
 ---
@@ -1227,7 +1227,7 @@ layout: statement
 
 ---
 layout: image
-image: assets/durable-workflow.png
+image: /assets/durable-workflow.png
 backgroundSize: contain
 title: Important processes outlive the request
 ---
@@ -1334,7 +1334,7 @@ experience to become identical.
 
 ---
 layout: image
-image: assets/organized-composable.png
+image: /assets/organized-composable.png
 backgroundSize: contain
 title: Next-Hydra
 ---
@@ -1347,7 +1347,7 @@ central policies with local flexibility, and one development model.
 
 ---
 layout: image
-image: assets/next-hydra-architecture.png
+image: /assets/next-hydra-architecture.png
 backgroundSize: contain
 title: Next-Hydra
 ---

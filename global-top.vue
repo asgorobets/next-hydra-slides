@@ -1,6 +1,6 @@
 <script setup>
-import markOnDark from "./assets/jakala-mark-on-dark.png"
-import markOnLight from "./assets/jakala-mark-on-light.png"
+const markOnDark = "/assets/jakala-mark-on-dark.png"
+const markOnLight = "/assets/jakala-mark-on-light.png"
 
 const darkLayouts = new Set(["intro", "cover", "section", "statement", "end"])
 const imageLayouts = new Set(["image", "image-left", "image-right", "full"])
